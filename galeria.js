@@ -1,4 +1,5 @@
 // Galeria da home: o logo abre os quadradinhos, os filtros e o carrossel de cards.
+// As páginas do slideshow seguem um padrão: Resumo, Visão, Sistema e Estado.
 // Para atualizar a maturidade de um projeto, mude o número em "level" (1 a 10).
 // Nos apps, "site" e "download" ficam apagados enquanto forem null; ponha o endereço para acender.
 const LAB_PROJECTS = [
@@ -7,11 +8,11 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/glyph-1.webp", "assets/telas/glyph-2.webp"], level: 8,
     text: "Metas, rotina e progresso pessoal com a lógica de construir um império.",
     app: { site: "https://www.glyph.life/", download: null },
-    details: [
-      ["O que é", "Um app de evolução pessoal gamificada que transforma objetivos, rotina e identidade em uma jornada estruturada."],
-      ["Como funciona", "Você cria arenas da vida, executa ações, atravessa ciclos, desbloqueia campanhas, registra história e constrói legado."],
-      ["O que tem dentro", "Planner, Painel Diário, Ciclos, Relatórios, Histórico, Eras, Legado, Oráculo, Mundo Social, Clãs, Loja, Arsenal e Perfil Soberano."],
-      ["Em que pé está", "Em refino, com foco em fechamento, validação e publicação."],
+    pages: [
+      ["Resumo", "Um app de evolução pessoal gamificada que transforma objetivos, rotina e identidade em uma jornada estruturada."],
+      ["Visão", "Você cria arenas da vida, executa ações, atravessa ciclos, desbloqueia campanhas, registra história e constrói legado."],
+      ["Sistema", "Planner, Painel Diário, Ciclos, Relatórios, Histórico, Eras, Legado, Oráculo, Mundo Social, Clãs, Loja, Arsenal e Perfil Soberano trabalham como uma experiência única."],
+      ["Estado", "Refino forte, com foco em fechamento, validação e publicação."],
     ],
   },
   {
@@ -19,11 +20,11 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/mind-practice-1.webp", "assets/telas/mind-practice-2.webp"], level: 8,
     text: "Escolhas rápidas sob pressão que revelam os seus padrões.",
     app: { site: null, download: null },
-    details: [
-      ["O que é", "Um simulador de reatividade social sob pressão, feito para treinar leitura e resposta."],
-      ["Como funciona", "Situações sociais aparecem em modo imersivo, e cada resposta altera traços comportamentais."],
-      ["O que você recebe", "Cada sessão gera score, deslocamento de perfil e leitura de padrões de decisão."],
-      ["Em que pé está", "Em refino, com testes e possíveis ajustes antes do lançamento."],
+    pages: [
+      ["Resumo", "Um simulador de reatividade social sob pressão, feito para treinar leitura e resposta."],
+      ["Visão", "Situações sociais aparecem em modo imersivo, e cada resposta altera traços comportamentais."],
+      ["Sistema", "Cada sessão gera score, deslocamento de perfil e leitura de padrões de decisão."],
+      ["Estado", "Em refino, com testes e possíveis ajustes antes do lançamento."],
     ],
   },
   {
@@ -31,11 +32,11 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/elite-1.webp", "assets/telas/elite-2.webp"], level: 8,
     text: "Comande um clube de futebol futurista em tempo real.",
     app: { site: null, download: null },
-    details: [
-      ["O que é", "Um manager game de futebol futurista, feito primeiro para o celular."],
-      ["Como funciona", "Você comanda um clube vivo, com rotina curta e consequência real em elenco, score, tática e carreira."],
-      ["O que tem dentro", "Mundo, clube, elenco, tática, treino, mercado, notícias e partidas em um loop contínuo de temporada."],
-      ["Em que pé está", "Em refino. Lançamento ainda não confirmado."],
+    pages: [
+      ["Resumo", "Um manager game de futebol futurista em tempo real, feito primeiro para o celular."],
+      ["Visão", "Você comanda um clube vivo, com rotina curta e consequência real em elenco, score, tática e carreira."],
+      ["Sistema", "Mundo, clube, elenco, tática, treino, mercado, notícias e partidas entram em um loop contínuo de temporada."],
+      ["Estado", "Em refino. Lançamento ainda não confirmado."],
     ],
   },
   {
@@ -43,11 +44,11 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/kingsworld-1.webp", "assets/telas/kingsworld-2.webp"], level: 5,
     text: "Administre recursos, proteja pessoas e expanda o seu território.",
     app: { site: null, download: null },
-    details: [
-      ["O que é", "Um jogo mobile de estratégia em mundos sazonais."],
-      ["Como funciona", "Cada jogador lidera um reino, escolhe um rei, desenvolve cidades, recruta heróis, explora o mapa e acumula influência."],
-      ["O que tem dentro", "Governo, Produção, Sociedade, Quartel e Muralha definem o crescimento de cada cidade."],
-      ["Em que pé está", "Em desenvolvimento, com as telas principais já montadas."],
+    pages: [
+      ["Resumo", "Um jogo mobile de estratégia em mundos sazonais."],
+      ["Visão", "Cada jogador lidera um reino, escolhe um rei, desenvolve cidades, recruta heróis, explora o mapa e tenta acumular influência."],
+      ["Sistema", "Governo, Produção, Sociedade, Quartel e Muralha definem o crescimento real de cada cidade."],
+      ["Estado", "Em desenvolvimento, com as telas principais já montadas."],
     ],
   },
   {
@@ -55,22 +56,22 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/snapfire-1.webp", "assets/telas/snapfire-2.webp"], level: 6,
     text: "Um FPS no mundo real: a câmera do celular é a mira e cada foto é um tiro.",
     links: [["Jogar o teste", "https://snapfire-kappa.vercel.app/"]],
-    details: [
-      ["O que é", "Um FPS tático jogado ao vivo com os amigos. Você mira com a câmera do celular, dispara um SNAP e a IA julga onde o tiro pegou."],
-      ["Como funciona", "Crie a sala, separe os times e registre os jogadores com uma foto. Vida, colete, munição e placar ficam na tela durante a partida."],
-      ["Modos", "Team Deathmatch e Busca e Destruição, com rodadas e tempo. Também dá para treinar sozinho."],
-      ["Para jogar bem", "Só com quem topou participar, em uma área combinada."],
-      ["Em que pé está", "Versão de teste aberta no navegador, em calibração com partidas reais."],
+    pages: [
+      ["Resumo", "Um FPS tático jogado ao vivo com os amigos. Você mira com a câmera do celular, dispara um SNAP e a IA julga onde o tiro pegou."],
+      ["Visão", "O mapa é o lugar onde vocês estão. Jogue só com quem topou participar, em uma área combinada."],
+      ["Sistema", "Crie a sala, separe os times e registre os jogadores com uma foto. Tem Team Deathmatch, Busca e Destruição e treino solo, com vida, colete, munição e placar na tela."],
+      ["Estado", "Versão de teste aberta no navegador, em calibração com partidas reais."],
     ],
   },
   {
     slug: "tarot", track: "studio", title: "Tarot", image: "assets/tarot.jpg",
     frame: "art", screens: ["assets/tarot.jpg"], level: 4,
     text: "Um deck autoral em que cada carta é um fragmento de mundo.",
-    details: [
-      ["O que é", "Um sistema simbólico de cartas de tarot, com estrutura de arquétipos e interpretação."],
-      ["Como funciona", "A combinação de cartas gera interpretação e reflexão."],
-      ["Em que pé está", "Publicação comercial em preparação. Formato e plataforma ainda serão definidos."],
+    pages: [
+      ["Resumo", "Um sistema simbólico baseado em cartas de tarot, com estrutura de arquétipos e interpretação."],
+      ["Visão", "Cada carta funciona como imagem, símbolo e fragmento de mundo."],
+      ["Sistema", "A combinação de cartas gera interpretação e reflexão."],
+      ["Estado", "Publicação comercial em preparação. Formato e plataforma ainda serão definidos."],
     ],
   },
   {
@@ -81,11 +82,11 @@ const LAB_PROJECTS = [
       ["Sabedoria", "https://www.youtube.com/@SabedoriaAnimada1"],
       ["Frequências", "https://www.youtube.com/@FrequenciasSagradas0"],
     ],
-    details: [
-      ["O que é", "Duas frentes de produção para o YouTube."],
-      ["Temas", "História, comportamento, filosofia, poder e mistérios em séries visuais."],
-      ["Como funciona", "Cada vídeo conecta conceitos em uma linha maior e pode influenciar os próximos temas."],
-      ["Em que pé está", "Canais em desenvolvimento."],
+    pages: [
+      ["Resumo", "Sabedoria Animada e Frequências Sagradas: duas frentes de produção para o YouTube."],
+      ["Visão", "História, comportamento, filosofia, poder e mistérios entram em séries visuais."],
+      ["Sistema", "Cada vídeo conecta conceitos em uma linha maior e pode influenciar os próximos temas."],
+      ["Estado", "Os dois canais estão no ar e seguem em desenvolvimento."],
     ],
   },
   {
@@ -93,10 +94,11 @@ const LAB_PROJECTS = [
     frame: "phone", screens: ["assets/telas/mapa-do-imperio-1.webp", "assets/telas/mapa-do-imperio-2.webp"], level: 9,
     text: "Sete aulas e uma ficha digital para organizar a sua vida, no seu ritmo.",
     links: [["Comprar na Hotmart", "https://go.hotmart.com/R108095318H?dp=1"]],
-    details: [
-      ["O que é", "Um percurso para organizar sua rotina, suas prioridades e seus próximos passos."],
-      ["O que você recebe", "Sete aulas: Abertura, Identidade, Vigor, Ordem, Soberania, Integração e Coroação. A ficha digital reúne suas decisões e pode ser exportada para PDF."],
-      ["No seu ritmo", "Aulas gravadas, sem tutoria individual. O suporte é para dificuldades técnicas de acesso e arquivos."],
+    pages: [
+      ["Resumo", "Um percurso para organizar sua rotina, suas prioridades e seus próximos passos. Sete aulas gravadas e uma ficha digital para aplicar no seu ritmo."],
+      ["Visão", "Aulas gravadas para estudar de forma independente. O curso não inclui tutoria individual; o suporte é para dificuldades técnicas de acesso e arquivos."],
+      ["Sistema", "Sete aulas: Abertura, Identidade, Vigor, Ordem, Soberania, Integração e Coroação. A ficha digital reúne suas decisões e pode ser atualizada e exportada para PDF."],
+      ["Estado", "Disponível na Hotmart."],
     ],
   },
 ];
@@ -165,19 +167,37 @@ const PHASES = {
     return button;
   }
 
+  function levelOf(project) {
+    const box = el("div", "plate-state");
+    const phase = PHASES[project.track === "apps" ? "apps" : "content"][project.level - 1];
+    const bar = el("span", "plate-bar");
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.setProperty("--level", String(project.level));
+    box.append(el("p", "plate-level", `Nível ${project.level} de 10: ${phase}`), bar);
+    return box;
+  }
+
   // Etiqueta do card: símbolo, nome e em que nível de maturidade o projeto está.
   function nameplate(project) {
     const plate = el("div", "card-plate");
     const icon = el("img"); icon.src = project.image; icon.alt = ""; icon.draggable = false;
     const name = el("div", "plate-name");
-    const phase = PHASES[project.track === "apps" ? "apps" : "content"][project.level - 1];
-    const level = el("p", "plate-level", `Nível ${project.level} de 10: ${phase}`);
-    const bar = el("span", "plate-bar");
-    bar.setAttribute("aria-hidden", "true");
-    bar.style.setProperty("--level", String(project.level));
-    name.append(el("h2", "", project.title), level, bar);
+    name.append(el("h2", "", project.title), levelOf(project));
     plate.append(icon, name);
     return plate;
+  }
+
+  // Telas em molduras de celular ("phone"), capas de vídeo ("video") ou a arte inteira ("art").
+  function sceneOf(project, screens, frame = project.frame) {
+    const scene = el("div", `card-scene scene-${frame}`);
+    scene.style.setProperty("--art", `url("${project.image}")`);
+    for (const src of screens) {
+      const screen = el("span", "scene-item");
+      const image = el("img"); image.src = src; image.alt = ""; image.draggable = false;
+      screen.append(image);
+      scene.append(screen);
+    }
+    return scene;
   }
 
   for (const project of LAB_PROJECTS) {
@@ -193,19 +213,11 @@ const PHASES = {
     card.setAttribute("aria-label", project.title);
     const inner = el("div", "card-inner");
     const front = el("div", "card-face card-front");
-    // Duas telas em molduras de celular ("phone"), duas capas ("video") ou a arte inteira ("art").
-    const scene = el("div", `card-scene scene-${project.frame}`);
-    scene.style.setProperty("--art", `url("${project.image}")`);
-    for (const src of project.screens) {
-      const screen = el("span", "scene-item");
-      const image = el("img"); image.src = src; image.alt = ""; image.draggable = false;
-      screen.append(image);
-      scene.append(screen);
-    }
+    const scene = sceneOf(project, project.screens);
     const copy = el("div", "card-copy");
     const actions = linkRow(project);
-    const more = el("button", project.app ? "card-more card-open" : "card-more", project.app ? "Abrir" : "Saber mais"); more.type = "button";
-    more.onclick = () => flip(project, true);
+    const more = el("button", project.links ? "card-more" : "card-more card-open", "Abrir"); more.type = "button";
+    more.onclick = () => openSlides(project);
     actions.append(more);
     if (project.app) {
       actions.classList.add("is-app");
@@ -219,29 +231,16 @@ const PHASES = {
     shot.append(scene, copy);
     front.append(nameplate(project), shot);
 
-    const back = el("div", "card-face card-back");
-    const list = el("div", "card-details"); list.tabIndex = 0;
-    list.setAttribute("aria-label", `Detalhes de ${project.title}`);
-    list.append(el("h2", "", project.title));
-    for (const [title, text] of project.details) list.append(el("h3", "", title), el("p", "", text));
-    const foot = el("div", "card-foot");
-    const turn = el("button", "card-more", "Ver a capa"); turn.type = "button";
-    turn.onclick = () => flip(project, false);
-    const share = el("button", "card-more", "Compartilhar"); share.type = "button";
-    share.onclick = () => shareProject(project, share);
-    foot.append(turn, share);
-    back.append(list, foot);
-
-    inner.append(front, back);
+    inner.append(front);
     card.append(inner);
     // No celular, o primeiro toque mostra o texto e os botões; outro toque fora deles esconde.
     card.onclick = (event) => {
       if (dragged) return;
       if (project !== current) goTo(project);
-      else if (event.pointerType !== "mouse" && !event.target.closest("button, a, .card-back")) card.classList.toggle("is-open");
+      else if (event.pointerType !== "mouse" && !event.target.closest("button, a")) card.classList.toggle("is-open");
     };
     stage.append(card);
-    Object.assign(project, { thumb, card, inner, front, back, more, turn });
+    Object.assign(project, { thumb, card, inner, more });
   }
 
   const last = () => shown.length - 1;
@@ -289,7 +288,7 @@ const PHASES = {
   function passCards() {
     const project = shown[Math.round(clamp(pos))];
     if (!project || project === current) { placeAll(); return; }
-    unflip();
+    closeCards();
     current = project;
     tick();
     render();
@@ -325,19 +324,8 @@ const PHASES = {
     render();
   }
 
-  function flip(project, toBack) {
-    project.card.classList.toggle("is-flipped", toBack);
-    project.front.inert = toBack;
-    project.back.inert = !toBack;
-    tick(12);
-    (toBack ? project.turn : project.more).focus({ preventScroll: true });
-  }
-  function unflip() {
-    for (const project of LAB_PROJECTS) {
-      project.card.classList.remove("is-flipped", "is-open");
-      project.front.inert = false;
-      project.back.inert = true;
-    }
+  function closeCards() {
+    for (const project of LAB_PROJECTS) project.card.classList.remove("is-open");
   }
 
   function settle() {
@@ -365,7 +353,7 @@ const PHASES = {
     if (shown.length && !shown.includes(current)) {
       current = shown.find((project) => LAB_PROJECTS.indexOf(project) > before) || shown[0];
     }
-    unflip();
+    closeCards();
     jump(current);
     if (gallery.hidden) return;
     if (shown.length) settle();
@@ -382,7 +370,7 @@ const PHASES = {
 
   function open(project, { push = true } = {}) {
     if (!on.has(project.track)) { on.add(project.track); applyFilters(); }
-    unflip();
+    closeCards();
     const wasClosed = gallery.hidden;
     home.hidden = true;
     gallery.hidden = false;
@@ -409,6 +397,87 @@ const PHASES = {
     if (push) history.pushState(null, "", location.pathname);
     $("#openLab").focus({ preventScroll: true });
   }
+
+  // Slideshow do projeto: uma página por vez, com a imagem de um lado e o texto do outro.
+  const slides = $("#labSlides");
+  const slideMedia = $("#slideMedia");
+  const slideCopy = $("#slideCopy");
+  const slideTabs = $("#slideTabs");
+  const slideStep = [...slides.querySelectorAll("[data-slide-step]")];
+  let slideProject = null;
+  let slideIndex = 0;
+
+  function slideScene(project, index) {
+    const [first, second = first] = project.screens;
+    if (index === 1) return sceneOf(project, [first]);
+    if (index === 2) return sceneOf(project, [second]);
+    if (index === 3) return sceneOf(project, [project.image], "art");
+    return sceneOf(project, project.screens);
+  }
+
+  function showSlide(index, direction = 0) {
+    const { pages } = slideProject;
+    if (index < 0 || index >= pages.length) return;
+    slideIndex = index;
+    const [title, text] = pages[index];
+    const heading = el("h2", "", index === 0 ? slideProject.title : title); heading.id = "slideTitle";
+    const parts = [heading, el("p", "", text)];
+    if (title === "Estado") parts.push(levelOf(slideProject));
+    slideCopy.replaceChildren(...parts);
+    slideMedia.replaceChildren(slideScene(slideProject, index));
+    [...slideTabs.children].forEach((tab, i) => {
+      if (i === index) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    });
+    for (const button of slideStep) button.disabled = Number(button.dataset.slideStep) < 0 ? index === 0 : index === pages.length - 1;
+    if (!direction) return;
+    tick();
+    if (calm.matches) return;
+    for (const node of [slideMedia.firstChild, slideCopy]) {
+      node.animate([{ opacity: 0, translate: `${direction * 36}px 0` }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "cubic-bezier(.2,.85,.25,1)" });
+    }
+  }
+  function goToSlide(index) {
+    if (index !== slideIndex) showSlide(index, Math.sign(index - slideIndex));
+  }
+
+  function openSlides(project) {
+    slideProject = project;
+    slideTabs.replaceChildren(...project.pages.map(([title], index) => {
+      const tab = el("button", "show-tab", title); tab.type = "button";
+      tab.onclick = () => goToSlide(index);
+      return tab;
+    }));
+    const links = project.app
+      ? [["Visitar o site", project.app.site], ["Baixar", project.app.download]].filter(([, url]) => url)
+      : project.links;
+    const share = el("button", "card-more", "Compartilhar"); share.type = "button";
+    share.onclick = () => shareProject(project, share);
+    $("#slideActions").replaceChildren(...linkRow({ links }).children, share);
+    showSlide(0);
+    tick(12);
+    // O voltar do navegador fecha o slideshow antes de sair da galeria.
+    history.pushState({ slides: true }, "", location.href);
+    slides.showModal();
+  }
+  slides.addEventListener("close", () => { if (history.state?.slides) history.back(); });
+  slides.addEventListener("click", (event) => { if (event.target === slides) slides.close(); });
+  $("#closeSlides").onclick = () => slides.close();
+  for (const button of slideStep) button.onclick = () => goToSlide(slideIndex + Number(button.dataset.slideStep));
+  slides.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (step && slideProject.pages[slideIndex + step]) goToSlide(slideIndex + step);
+  });
+  let touch = null;
+  slides.addEventListener("touchstart", (event) => { touch = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
+  slides.addEventListener("touchend", (event) => {
+    if (!touch) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX, dy = event.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    const step = dx < 0 ? 1 : -1;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && slideProject.pages[slideIndex + step]) goToSlide(slideIndex + step);
+  }, { passive: true });
 
   async function shareProject(project, button) {
     try {
@@ -465,7 +534,6 @@ const PHASES = {
   // Roda do mouse ou trackpad: rola livre e encaixa quando para.
   gallery.addEventListener("wheel", (event) => {
     if (event.ctrlKey || shown.length < 2 || start) return;
-    if (event.target.closest(".card-details") && Math.abs(event.deltaY) > Math.abs(event.deltaX)) return;
     const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
     const page = document.documentElement;
     if (!sideways && page.scrollHeight > page.clientHeight + 1) return; // A página rola primeiro em telas baixas.
@@ -491,12 +559,11 @@ const PHASES = {
     close();
   });
   window.addEventListener("keydown", (event) => {
-    if (gallery.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (gallery.hidden || slides.open || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") move(1);
     else if (event.key === "ArrowLeft") move(-1);
     else if (event.key === "Escape") {
-      if (current.card.classList.contains("is-flipped")) flip(current, false);
-      else close();
+      close();
     }
   });
 
@@ -505,7 +572,10 @@ const PHASES = {
     if (project) open(project, { push: false });
     else close({ push: false });
   }
-  window.addEventListener("popstate", syncRoute);
+  window.addEventListener("popstate", () => {
+    if (slides.open) slides.close();
+    else if (gallery.hidden || location.hash.slice(1) !== current.slug) syncRoute();
+  });
 
   const track = new URLSearchParams(location.search).get("track");
   if (on.has(track)) {
@@ -513,7 +583,7 @@ const PHASES = {
     applyFilters();
     if (!location.hash) open(current, { push: false });
   }
-  unflip();
+  closeCards();
   render();
   syncRoute();
 })();
