@@ -90,6 +90,18 @@ const LAB_PROJECTS = [
     ],
   },
   {
+    slug: "master-of-none", track: "studio", title: "Master of None", image: "assets/master-of-none.jpg",
+    frame: "video", screens: ["assets/telas/master-of-none-1.webp", "assets/telas/master-of-none-2.webp"], level: 4,
+    text: "A stream de quem joga de tudo um pouco: cartas, futebol e MOBA ao vivo.",
+    links: [["Canal na Twitch", "https://www.twitch.tv/arabeco1"]],
+    pages: [
+      ["Resumo", "Um canal de games ao vivo na Twitch, com MTG Arena, EA FC e Dota 2 na mesma semana."],
+      ["Visão", "Quem faz de tudo não é mestre de nada, mas muitas vezes se sai melhor do que o mestre de uma coisa só. Aqui, variar é a ideia."],
+      ["Sistema", "Segunda, quarta e sexta, das 18h às 21h. Cada live tem um jogo principal e termina com uma partida rápida de outro."],
+      ["Estado", "Em preparação. A data da primeira live ainda será marcada."],
+    ],
+  },
+  {
     slug: "mapa-do-imperio", track: "info", title: "Mapa do Império", image: "links/assets/mapa-do-imperio.png",
     frame: "phone", screens: ["assets/telas/mapa-do-imperio-1.webp", "assets/telas/mapa-do-imperio-2.webp"], level: 9,
     text: "Sete aulas e uma ficha digital para organizar a sua vida, no seu ritmo.",
@@ -177,13 +189,16 @@ const PHASES = {
     return box;
   }
 
-  // Etiqueta do card: símbolo, nome e em que nível de maturidade o projeto está.
+  // Etiqueta do card: símbolo, nome e a bolinha com o nível; o anel em volta mostra quanto falta para 10.
   function nameplate(project) {
     const plate = el("div", "card-plate");
     const icon = el("img"); icon.src = project.image; icon.alt = ""; icon.draggable = false;
-    const name = el("div", "plate-name");
-    name.append(el("h2", "", project.title), levelOf(project));
-    plate.append(icon, name);
+    const badge = el("span", "plate-badge");
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", `Nível ${project.level} de 10`);
+    badge.style.setProperty("--level", String(project.level));
+    badge.append(el("small", "", "nv"), el("strong", "", String(project.level)));
+    plate.append(icon, el("h2", "", project.title), badge);
     return plate;
   }
 
