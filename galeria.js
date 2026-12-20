@@ -75,7 +75,7 @@ const LAB_PROJECTS = [
     ],
   },
   {
-    slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/sabedoriaanimada.jpg",
+    slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/studio-youtube.jpg",
     frame: "video", screens: ["assets/telas/studio-1.webp", "assets/telas/studio-2.webp"], level: 9,
     text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
     links: [
@@ -90,7 +90,7 @@ const LAB_PROJECTS = [
     ],
   },
   {
-    slug: "master-of-none", track: "studio", title: "Master of None", image: "assets/master-of-none.jpg?v=2",
+    slug: "master-of-none", track: "studio", title: "Master of None", image: "assets/master-of-none.jpg?v=3",
     frame: "video", screens: ["assets/telas/master-of-none-1.webp?v=2", "assets/telas/master-of-none-2.webp?v=2"], level: 4,
     text: "Minha stream na Twitch, com Magic e Dota ao vivo.",
     links: [["Canal na Twitch", "https://www.twitch.tv/arabeco1"]],
