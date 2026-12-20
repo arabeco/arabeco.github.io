@@ -1,11 +1,12 @@
 // Galeria da home: o logo abre os quadradinhos, os filtros e o carrossel de cards.
 // Para atualizar a maturidade de um projeto, mude o número em "level" (1 a 10).
+// Nos apps, "site" e "download" ficam apagados enquanto forem null; ponha o endereço para acender.
 const LAB_PROJECTS = [
   {
     slug: "glyph", track: "apps", title: "Glyph", image: "assets/glyph.jpg",
     frame: "phone", screens: ["assets/telas/glyph-1.webp", "assets/telas/glyph-2.webp"], level: 8,
     text: "Metas, rotina e progresso pessoal com a lógica de construir um império.",
-    links: [["Conhecer o Glyph", "https://www.glyph.life/"]],
+    app: { site: "https://www.glyph.life/", download: null },
     details: [
       ["O que é", "Um app de evolução pessoal gamificada que transforma objetivos, rotina e identidade em uma jornada estruturada."],
       ["Como funciona", "Você cria arenas da vida, executa ações, atravessa ciclos, desbloqueia campanhas, registra história e constrói legado."],
@@ -17,6 +18,7 @@ const LAB_PROJECTS = [
     slug: "mind-practice", track: "apps", title: "Mind Practice", image: "assets/mindpractice.jpg",
     frame: "phone", screens: ["assets/telas/mind-practice-1.webp", "assets/telas/mind-practice-2.webp"], level: 8,
     text: "Escolhas rápidas sob pressão que revelam os seus padrões.",
+    app: { site: null, download: null },
     details: [
       ["O que é", "Um simulador de reatividade social sob pressão, feito para treinar leitura e resposta."],
       ["Como funciona", "Situações sociais aparecem em modo imersivo, e cada resposta altera traços comportamentais."],
@@ -28,6 +30,7 @@ const LAB_PROJECTS = [
     slug: "elite", track: "apps", title: "Elite50", image: "assets/elite50.jpg",
     frame: "phone", screens: ["assets/telas/elite-1.webp", "assets/telas/elite-2.webp"], level: 8,
     text: "Comande um clube de futebol futurista em tempo real.",
+    app: { site: null, download: null },
     details: [
       ["O que é", "Um manager game de futebol futurista, feito primeiro para o celular."],
       ["Como funciona", "Você comanda um clube vivo, com rotina curta e consequência real em elenco, score, tática e carreira."],
@@ -39,11 +42,25 @@ const LAB_PROJECTS = [
     slug: "kingsworld", track: "apps", title: "KingsWorld", image: "assets/kingsworld.jpg",
     frame: "phone", screens: ["assets/telas/kingsworld-1.webp", "assets/telas/kingsworld-2.webp"], level: 5,
     text: "Administre recursos, proteja pessoas e expanda o seu território.",
+    app: { site: null, download: null },
     details: [
       ["O que é", "Um jogo mobile de estratégia em mundos sazonais."],
       ["Como funciona", "Cada jogador lidera um reino, escolhe um rei, desenvolve cidades, recruta heróis, explora o mapa e acumula influência."],
       ["O que tem dentro", "Governo, Produção, Sociedade, Quartel e Muralha definem o crescimento de cada cidade."],
       ["Em que pé está", "Em desenvolvimento, com as telas principais já montadas."],
+    ],
+  },
+  {
+    slug: "snapfire", track: "apps", title: "Snapfire", image: "assets/snapfire.jpg",
+    frame: "phone", screens: ["assets/telas/snapfire-1.webp", "assets/telas/snapfire-2.webp"], level: 6,
+    text: "Um FPS no mundo real: a câmera do celular é a mira e cada foto é um tiro.",
+    links: [["Jogar o teste", "https://snapfire-kappa.vercel.app/"]],
+    details: [
+      ["O que é", "Um FPS tático jogado ao vivo com os amigos. Você mira com a câmera do celular, dispara um SNAP e a IA julga onde o tiro pegou."],
+      ["Como funciona", "Crie a sala, separe os times e registre os jogadores com uma foto. Vida, colete, munição e placar ficam na tela durante a partida."],
+      ["Modos", "Team Deathmatch e Busca e Destruição, com rodadas e tempo. Também dá para treinar sozinho."],
+      ["Para jogar bem", "Só com quem topou participar, em uma área combinada."],
+      ["Em que pé está", "Versão de teste aberta no navegador, em calibração com partidas reais."],
     ],
   },
   {
@@ -132,6 +149,22 @@ const PHASES = {
     return row;
   }
 
+  const ICONS = {
+    site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/>',
+    download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+  };
+  // Botão só com símbolo; sem endereço, aparece apagado.
+  function iconButton(kind, url, label) {
+    const button = el(url ? "a" : "button", "card-icon");
+    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[kind]}</svg>`;
+    const name = url ? label : `${label} (em breve)`;
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    if (url) { button.href = url; button.target = "_blank"; button.rel = "noopener"; button.draggable = false; }
+    else { button.type = "button"; button.disabled = true; }
+    return button;
+  }
+
   // Etiqueta do card: símbolo, nome e em que nível de maturidade o projeto está.
   function nameplate(project) {
     const plate = el("div", "card-plate");
@@ -171,9 +204,16 @@ const PHASES = {
     }
     const copy = el("div", "card-copy");
     const actions = linkRow(project);
-    const more = el("button", "card-more", "Saber mais"); more.type = "button";
+    const more = el("button", project.app ? "card-more card-open" : "card-more", project.app ? "Abrir" : "Saber mais"); more.type = "button";
     more.onclick = () => flip(project, true);
     actions.append(more);
+    if (project.app) {
+      actions.classList.add("is-app");
+      actions.append(
+        iconButton("site", project.app.site, `Site do ${project.title}`),
+        iconButton("download", project.app.download, `Baixar o ${project.title}`),
+      );
+    }
     copy.append(el("p", "", project.text), actions);
     const shot = el("div", "card-shot");
     shot.append(scene, copy);

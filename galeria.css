@@ -81,6 +81,13 @@ body { overflow-x: clip; }
 .card-cta:hover { background: #f3d896; }
 .card-more { border: 1px solid #ffffff3d; background: #0a0b1066; color: #f6efe1; }
 .card-more:hover { border-color: #d8b76a; color: #f4db9e; }
+.card-open { background: #e2c078; border-color: #e2c078; color: #1a1408; }
+.card-open:hover { background: #f3d896; border-color: #f3d896; color: #1a1408; }
+.card-links.is-app > .card-icon { flex: 0 0 46px; display: grid; place-items: center; height: 42px; padding: 0; border: 1px solid #f4db9e80; border-radius: 999px; background: #0a0b1066; color: #f4db9e; cursor: pointer; }
+.card-links.is-app > .card-open { flex: 1 1 auto; padding-inline: 12px; font-size: .88rem; }
+.card-icon svg { width: 20px; height: 20px; }
+.card-links.is-app > .card-icon:not(:disabled):hover { background: #e2c07826; border-color: #f4db9e; }
+.card-links.is-app > .card-icon:disabled { color: #ffffff4d; border-color: #ffffff21; cursor: default; }
 .card-back { display: flex; flex-direction: column; transform: rotateY(180deg); }
 .card-details { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 26px 26px 8px; scrollbar-width: thin; scrollbar-color: #d8b76a55 transparent; touch-action: pan-y; }
 .card-details h3 { margin: 18px 0 4px; font: 600 .95rem "Space Grotesk", sans-serif; color: #e2c078; }
@@ -105,7 +112,7 @@ body { overflow-x: clip; }
   #labThumbs { gap: 7px; }
   .thumb { width: auto; }
   .thumb span { display: none; }
-  .thumb img { width: calc((100vw - 76px) / 7); height: auto; max-width: 52px; aspect-ratio: 1; border-radius: 10px; }
+  .thumb img { width: calc((100vw - 80px) / 8); height: auto; max-width: 52px; aspect-ratio: 1; border-radius: 10px; }
   .card-arrow-nav { top: auto; bottom: -2px; margin: 0; width: 44px; height: 44px; }
   .card-arrow-nav[data-step="-1"] { left: calc(50% - 54px); }
   .card-arrow-nav[data-step="1"] { right: calc(50% - 54px); }
