@@ -145,6 +145,18 @@ const PHASES = {
   let dragged = false;
   let wheelTimer = 0;
 
+  // A dica de toque some de vez depois do primeiro uso.
+  const HINT_KEY = "becoslab.dica-toque";
+  let learned = false;
+  try { learned = localStorage.getItem(HINT_KEY) === "1"; } catch { /* Sem armazenamento, a dica volta na próxima visita. */ }
+  document.body.classList.toggle("show-tap-hint", !learned);
+  function learnTap() {
+    if (learned) return;
+    learned = true;
+    document.body.classList.remove("show-tap-hint");
+    try { localStorage.setItem(HINT_KEY, "1"); } catch { /* Idem. */ }
+  }
+
   const tick = (ms = 8) => { if ("vibrate" in navigator && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(ms); };
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -243,7 +255,7 @@ const PHASES = {
     }
     copy.append(el("p", "", project.text), actions);
     const shot = el("div", "card-shot");
-    shot.append(scene, copy);
+    shot.append(scene, copy, el("span", "card-hint", "Toque para ver mais"));
     front.append(nameplate(project), shot);
 
     inner.append(front);
@@ -252,7 +264,10 @@ const PHASES = {
     card.onclick = (event) => {
       if (dragged) return;
       if (project !== current) goTo(project);
-      else if (event.pointerType !== "mouse" && !event.target.closest("button, a")) card.classList.toggle("is-open");
+      else if (event.pointerType !== "mouse" && !event.target.closest("button, a")) {
+        card.classList.toggle("is-open");
+        learnTap();
+      }
     };
     stage.append(card);
     Object.assign(project, { thumb, card, inner, more });
@@ -294,6 +309,12 @@ const PHASES = {
     for (const arrow of arrows) {
       arrow.hidden = shown.length < 2;
       arrow.disabled = Number(arrow.dataset.step) < 0 ? index <= 0 : index >= last();
+    }
+    // Na tira rolável do celular, o quadradinho em destaque fica sempre à vista.
+    if (index >= 0) {
+      const strip = thumbs.parentElement, { thumb } = current;
+      const left = thumb.offsetLeft + thumb.offsetWidth / 2 - strip.clientWidth / 2;
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left, behavior: calm.matches ? "auto" : "smooth" });
     }
     ambient.style.backgroundImage = shown.length ? `url("${current.image}")` : "none";
     placeAll();
