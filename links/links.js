@@ -1,4 +1,6 @@
 const container = document.querySelector("#bioLinks");
+const VISIBLE = 5;
+const cards = [];
 for (const slot of window.BECOSLAB_LINKS.filter(slot => slot.enabled)) {
   let destination = null;
   try {
@@ -28,5 +30,24 @@ for (const slot of window.BECOSLAB_LINKS.filter(slot => slot.enabled)) {
   if (destination) end.setAttribute("aria-hidden", "true");
   else card.setAttribute("aria-label", `${slot.title} — link em preparação`);
   card.append(logo, copy, end);
-  container.append(card);
+  cards.push(card);
+}
+container.append(...cards);
+// Só aparece quando há mais que o limite; os extras ficam ocultos até o toque.
+const extra = cards.slice(VISIBLE);
+if (extra.length) {
+  const total = cards.length;
+  for (const card of extra) card.hidden = true;
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "more-links";
+  more.setAttribute("aria-expanded", "false");
+  more.textContent = `Mostrar todos (${total})`;
+  more.onclick = () => {
+    const open = more.getAttribute("aria-expanded") === "true";
+    for (const card of extra) card.hidden = open;
+    more.setAttribute("aria-expanded", String(!open));
+    more.textContent = open ? `Mostrar todos (${total})` : "Mostrar menos";
+  };
+  container.insertAdjacentElement("afterend", more);
 }

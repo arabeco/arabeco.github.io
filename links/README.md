@@ -2,7 +2,7 @@
 
 Página estática em `/links/`, sem dependências externas.
 
-Edite `slots.js` para alterar título, subtítulo, imagem, destino e ordem. Apenas os cinco primeiros itens com `enabled: true` aparecem. `url: null` mantém o card visível, identificado como pendente e sem clique. A validação permite somente URLs HTTP/HTTPS.
+Edite `slots.js` para alterar título, subtítulo, imagem, destino e ordem. Os cinco primeiros itens com `enabled: true` aparecem; os demais ficam atrás de "Mostrar todos", que só aparece quando há mais de cinco. `url: null` mantém o card visível, identificado como pendente e sem clique. A validação permite somente URLs HTTP/HTTPS.
 
 Glyph aponta para https://www.glyph.life/; basta trocar o campo `url` pelo endereço confirmado da Play Store no lançamento. Hotmart e os dois canais usam os links enviados pelo responsável em 24/10/2026. Somente Tarot continua sem destino.
 
