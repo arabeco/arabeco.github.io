@@ -1,7 +1,9 @@
 // Galeria da home: o logo abre os quadradinhos, os filtros e o carrossel de cards.
+// Para atualizar a maturidade de um projeto, mude o número em "level" (1 a 10).
 const LAB_PROJECTS = [
   {
     slug: "glyph", track: "apps", title: "Glyph", image: "assets/glyph.jpg",
+    screen: "assets/telas/glyph.webp", focus: "50% 12%", level: 8,
     text: "Metas, rotina e progresso pessoal com a lógica de construir um império.",
     links: [["Conhecer o Glyph", "https://www.glyph.life/"]],
     details: [
@@ -13,6 +15,7 @@ const LAB_PROJECTS = [
   },
   {
     slug: "mind-practice", track: "apps", title: "Mind Practice", image: "assets/mindpractice.jpg",
+    screen: "assets/telas/mind-practice.webp", focus: "50% 30%", level: 8,
     text: "Escolhas rápidas sob pressão que revelam os seus padrões.",
     details: [
       ["O que é", "Um simulador de reatividade social sob pressão, feito para treinar leitura e resposta."],
@@ -23,6 +26,7 @@ const LAB_PROJECTS = [
   },
   {
     slug: "elite", track: "apps", title: "Elite50", image: "assets/elite50.jpg",
+    screen: "assets/telas/elite.webp", focus: "50% 22%", level: 8,
     text: "Comande um clube de futebol futurista em tempo real.",
     details: [
       ["O que é", "Um manager game de futebol futurista, feito primeiro para o celular."],
@@ -33,16 +37,18 @@ const LAB_PROJECTS = [
   },
   {
     slug: "kingsworld", track: "apps", title: "KingsWorld", image: "assets/kingsworld.jpg",
+    screen: "assets/telas/kingsworld.webp", focus: "50% 42%", level: 5,
     text: "Administre recursos, proteja pessoas e expanda o seu território.",
     details: [
       ["O que é", "Um jogo mobile de estratégia em mundos sazonais."],
       ["Como funciona", "Cada jogador lidera um reino, escolhe um rei, desenvolve cidades, recruta heróis, explora o mapa e acumula influência."],
       ["O que tem dentro", "Governo, Produção, Sociedade, Quartel e Muralha definem o crescimento de cada cidade."],
-      ["Em que pé está", "Estágio inicial: infraestrutura e design em revisão."],
+      ["Em que pé está", "Em desenvolvimento, com as telas principais já montadas."],
     ],
   },
   {
     slug: "tarot", track: "studio", title: "Tarot", image: "assets/tarot.jpg",
+    screen: "assets/tarot.jpg", focus: "50% 50%", level: 4,
     text: "Um deck autoral em que cada carta é um fragmento de mundo.",
     details: [
       ["O que é", "Um sistema simbólico de cartas de tarot, com estrutura de arquétipos e interpretação."],
@@ -52,6 +58,7 @@ const LAB_PROJECTS = [
   },
   {
     slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/sabedoriaanimada.jpg",
+    screen: "assets/telas/studio.webp", focus: "50% 50%", level: 9,
     text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
     links: [
       ["Sabedoria Animada", "https://www.youtube.com/@SabedoriaAnimada1"],
@@ -66,6 +73,7 @@ const LAB_PROJECTS = [
   },
   {
     slug: "mapa-do-imperio", track: "info", title: "Mapa do Império", image: "links/assets/mapa-do-imperio.png",
+    screen: "assets/telas/mapa-do-imperio.webp", focus: "50% 50%", level: 9,
     text: "Sete aulas e uma ficha digital para organizar a sua vida, no seu ritmo.",
     links: [["Comprar na Hotmart", "https://go.hotmart.com/R108095318H?dp=1"]],
     details: [
@@ -75,6 +83,12 @@ const LAB_PROJECTS = [
     ],
   },
 ];
+
+// Fases da régua de maturidade (REGUA-MATURIDADE.md): uma para apps, outra para conteúdo.
+const PHASES = {
+  apps: ["Ideia", "Infraestrutura", "Design", "Fluxo", "Engine", "Persistência", "Validação", "Refino", "O Ataque", "Produto Vivo"],
+  content: ["Ideia", "Estrutura", "Identidade", "Jornada", "Produção", "Montagem", "Revisão", "Refino", "O Ataque", "Produto Vivo"],
+};
 
 (() => {
   const $ = (selector) => document.querySelector(selector);
@@ -118,6 +132,21 @@ const LAB_PROJECTS = [
     return row;
   }
 
+  // Etiqueta do card: símbolo, nome e em que nível de maturidade o projeto está.
+  function nameplate(project) {
+    const plate = el("div", "card-plate");
+    const icon = el("img"); icon.src = project.image; icon.alt = ""; icon.draggable = false;
+    const name = el("div", "plate-name");
+    const phase = PHASES[project.track === "apps" ? "apps" : "content"][project.level - 1];
+    const level = el("p", "plate-level", `Nível ${project.level} de 10: ${phase}`);
+    const bar = el("span", "plate-bar");
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.setProperty("--level", String(project.level));
+    name.append(el("h2", "", project.title), level, bar);
+    plate.append(icon, name);
+    return plate;
+  }
+
   for (const project of LAB_PROJECTS) {
     const thumb = el("button", "thumb");
     thumb.type = "button";
@@ -131,14 +160,15 @@ const LAB_PROJECTS = [
     card.setAttribute("aria-label", project.title);
     const inner = el("div", "card-inner");
     const front = el("div", "card-face card-front");
-    const image = el("img"); image.src = project.image; image.alt = ""; image.draggable = false;
+    const image = el("img"); image.src = project.screen; image.alt = ""; image.draggable = false;
+    image.style.objectPosition = project.focus;
     const copy = el("div", "card-copy");
     const actions = linkRow(project);
     const more = el("button", "card-more", "Saber mais"); more.type = "button";
     more.onclick = () => flip(project, true);
     actions.append(more);
-    copy.append(el("h2", "", project.title), el("p", "", project.text), actions);
-    front.append(image, copy);
+    copy.append(el("p", "", project.text), actions);
+    front.append(image, nameplate(project), copy);
 
     const back = el("div", "card-face card-back");
     const list = el("div", "card-details"); list.tabIndex = 0;
