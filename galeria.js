@@ -88,13 +88,17 @@ const LAB_PROJECTS = [
   const arrows = [...document.querySelectorAll("[data-step]")];
   const filters = [...document.querySelectorAll("[data-filter]")];
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const RIFFLE_MS = 105;
+  const CARDS_PER_SECOND = 9; // Teto de velocidade: dá para ver cada card passar.
 
   const on = new Set(["apps", "studio", "info"]);
   let shown = LAB_PROJECTS.slice();
   let current = LAB_PROJECTS[0];
-  let riffle = 0;
+  let pos = 0; // Posição contínua do carrossel; inteiro = card parado no centro.
+  let goal = 0;
+  let frame = 0;
+  let lastTime = 0;
   let dragged = false;
+  let wheelTimer = 0;
 
   const tick = (ms = 8) => { if ("vibrate" in navigator && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(ms); };
   const el = (tag, cls, text) => {
@@ -153,42 +157,34 @@ const LAB_PROJECTS = [
     card.append(inner);
     card.onclick = () => { if (!dragged && project !== current) goTo(project); };
     stage.append(card);
-    Object.assign(project, { thumb, card, inner, front, back, more, turn, offset: 0 });
+    Object.assign(project, { thumb, card, inner, front, back, more, turn });
   }
 
-  // Distância até o card em evidência, dando a volta pelo lado mais curto.
-  function offsetOf(project) {
-    const n = shown.length;
-    let d = shown.indexOf(project) - shown.indexOf(current);
-    if (n > 2) d = ((d + Math.floor((n - 1) / 2) + n) % n) - Math.floor((n - 1) / 2);
-    return d;
-  }
+  const last = () => shown.length - 1;
+  const clamp = (value, slack = 0) => Math.max(-slack, Math.min(last() + slack, value));
 
   function place(project, offset) {
     const far = Math.abs(offset), side = Math.sign(offset);
     const near = Math.min(far, 1), rest = Math.max(far - 1, 0);
-    const reach = shown.length > 5 ? 2 : 1;
-    project.card.style.transform =
+    const { style } = project.card;
+    style.transform =
       `translateX(${side * (near * 70 + rest * 36)}%) translateZ(${-(near * 190 + rest * 130)}px) rotateY(${-side * near * 36}deg)`;
-    project.card.style.zIndex = String(20 - Math.round(far * 2));
-    const visible = far <= reach + 0.5;
-    project.card.style.opacity = visible ? "1" : "0";
-    project.card.style.visibility = visible ? "visible" : "hidden";
-    project.card.style.setProperty("--shade", String(Math.min(far * 0.42, 0.75)));
+    style.zIndex = String(40 - Math.round(far * 4));
+    const opacity = Math.max(0, Math.min(1, 3 - far));
+    style.opacity = String(opacity);
+    style.visibility = opacity ? "visible" : "hidden";
+    style.setProperty("--far", String(Math.min(far, 2)));
   }
 
-  function render(drag = 0) {
+  function placeAll() {
+    shown.forEach((project, index) => place(project, index - pos));
+  }
+
+  function render() {
     for (const project of LAB_PROJECTS) {
       const listed = shown.includes(project), active = listed && project === current;
       project.card.hidden = !listed;
       project.thumb.hidden = !listed;
-      if (!listed) continue;
-      const base = offsetOf(project);
-      // Quem dá a volta troca de lado sem atravessar a tela.
-      const wraps = Math.abs(base - project.offset) > 1.5;
-      project.card.classList.toggle("is-jumping", wraps);
-      project.offset = base;
-      place(project, base + drag);
       project.card.classList.toggle("is-current", active);
       project.inner.inert = !active;
       project.thumb.classList.toggle("is-current", active);
@@ -196,8 +192,53 @@ const LAB_PROJECTS = [
       else project.thumb.removeAttribute("aria-current");
     }
     empty.hidden = shown.length > 0;
-    for (const arrow of arrows) arrow.hidden = shown.length < 2;
+    const index = shown.indexOf(current);
+    for (const arrow of arrows) {
+      arrow.hidden = shown.length < 2;
+      arrow.disabled = Number(arrow.dataset.step) < 0 ? index <= 0 : index >= last();
+    }
     ambient.style.backgroundImage = shown.length ? `url("${current.image}")` : "none";
+    placeAll();
+  }
+
+  // Cada card que cruza o centro vira o destaque e dá um toque.
+  function passCards() {
+    const project = shown[Math.round(clamp(pos))];
+    if (!project || project === current) { placeAll(); return; }
+    unflip();
+    current = project;
+    tick();
+    render();
+  }
+
+  function animate(now) {
+    const dt = Math.min(now - lastTime, 40);
+    lastTime = now;
+    const limit = (CARDS_PER_SECOND * dt) / 1000;
+    const pull = (goal - pos) * (1 - Math.exp(-dt / 95));
+    pos += Math.max(-limit, Math.min(limit, pull));
+    const arrived = Math.abs(goal - pos) < 0.002;
+    if (arrived) pos = goal;
+    passCards();
+    if (!arrived) { frame = requestAnimationFrame(animate); return; }
+    frame = 0;
+    if (Number.isInteger(goal)) settle();
+  }
+  function glide(target) {
+    goal = target;
+    if (calm.matches) { pos = goal; passCards(); if (Number.isInteger(goal)) settle(); return; }
+    if (!frame) { lastTime = performance.now(); frame = requestAnimationFrame(animate); }
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    clearTimeout(wheelTimer);
+    frame = 0;
+  }
+  function jump(project) {
+    stop();
+    current = project;
+    pos = goal = Math.max(0, shown.indexOf(project));
+    render();
   }
 
   function flip(project, toBack) {
@@ -216,45 +257,24 @@ const LAB_PROJECTS = [
   }
 
   function settle() {
-    stage.classList.remove("is-riffling");
     status.textContent = `${current.title}, ${shown.indexOf(current) + 1} de ${shown.length}`;
     document.title = `${current.title} · Beco's Lab`;
     history.replaceState({ gallery: true }, "", `#${current.slug}`);
   }
 
-  function step(direction) {
-    const n = shown.length;
-    current = shown[(shown.indexOf(current) + direction + n) % n];
-    tick();
-    render();
-  }
-
-  // Ir para um card distante folheia os que estão no caminho, um toque por página.
+  // Ir para um card distante passa pelos que estão no caminho.
   function goTo(project) {
-    clearTimeout(riffle);
-    if (!shown.includes(project) || project === current) return;
-    unflip();
-    if (calm.matches) { current = project; render(); settle(); return; }
-    const direction = Math.sign(offsetOf(project));
-    const turnPage = () => {
-      const last = Math.abs(offsetOf(project)) <= 1;
-      stage.classList.toggle("is-riffling", !last);
-      step(direction);
-      if (last) settle();
-      else riffle = setTimeout(turnPage, RIFFLE_MS);
-    };
-    turnPage();
+    if (!shown.includes(project)) return;
+    clearTimeout(wheelTimer);
+    glide(shown.indexOf(project));
   }
   function move(direction) {
     if (shown.length < 2) return;
-    clearTimeout(riffle);
-    unflip();
-    step(direction);
-    settle();
+    clearTimeout(wheelTimer);
+    glide(clamp(Math.round(goal) + direction));
   }
 
   function applyFilters() {
-    clearTimeout(riffle);
     const before = LAB_PROJECTS.indexOf(current);
     shown = LAB_PROJECTS.filter((project) => on.has(project.track));
     for (const button of filters) button.setAttribute("aria-pressed", String(on.has(button.dataset.filter)));
@@ -262,7 +282,7 @@ const LAB_PROJECTS = [
       current = shown.find((project) => LAB_PROJECTS.indexOf(project) > before) || shown[0];
     }
     unflip();
-    render();
+    jump(current);
     if (gallery.hidden) return;
     if (shown.length) settle();
     else status.textContent = "Nenhum filtro ligado";
@@ -278,26 +298,26 @@ const LAB_PROJECTS = [
 
   function open(project, { push = true } = {}) {
     if (!on.has(project.track)) { on.add(project.track); applyFilters(); }
-    clearTimeout(riffle);
     unflip();
-    current = project;
     const wasClosed = gallery.hidden;
     home.hidden = true;
     gallery.hidden = false;
     document.body.classList.add("gallery-open");
     if (wasClosed && push) history.pushState({ gallery: true }, "", `#${project.slug}`);
-    render();
+    jump(project);
     if (wasClosed && !calm.matches) {
       // Os cards saem empilhados do lugar do logo e se abrem em leque.
       stage.classList.add("is-dealing");
       stage.getBoundingClientRect();
+      stage.classList.add("is-opening");
       requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("is-dealing")));
+      setTimeout(() => stage.classList.remove("is-opening"), 700);
     }
     settle();
   }
   function close({ push = true } = {}) {
     if (gallery.hidden) return;
-    clearTimeout(riffle);
+    stop();
     gallery.hidden = true;
     home.hidden = false;
     document.body.classList.remove("gallery-open");
@@ -316,44 +336,76 @@ const LAB_PROJECTS = [
     setTimeout(() => { button.textContent = "Compartilhar"; }, 2200);
   }
 
-  // Arrastar com o dedo ou o mouse: o leque acompanha e solta no card mais próximo.
+  // Arrastar com o dedo ou o mouse: o leque corre livre, com embalo, e para no card mais próximo.
   let start = null;
+  const cardStep = () => (current.card.offsetWidth || 1) * 0.7;
   stage.addEventListener("pointerdown", (event) => {
     dragged = false;
     if (event.button !== 0 || shown.length < 2) return;
-    start = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0 };
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY, from: pos, lastX: event.clientX, lastT: event.timeStamp, speed: 0 };
   });
   stage.addEventListener("pointermove", (event) => {
     if (!start || event.pointerId !== start.id) return;
-    start.dx = event.clientX - start.x;
+    const dx = event.clientX - start.x;
     if (!dragged) {
-      if (Math.abs(start.dx) < 8 || Math.abs(start.dx) < Math.abs(event.clientY - start.y)) return;
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - start.y)) return;
       dragged = true;
-      clearTimeout(riffle);
+      stop();
+      start.from = pos + dx / cardStep();
       stage.setPointerCapture(event.pointerId);
       stage.classList.add("is-dragging");
     }
-    const width = current.card.offsetWidth || 1;
-    render(Math.max(-1, Math.min(1, start.dx / (width * 0.7))));
+    const dt = event.timeStamp - start.lastT;
+    if (dt > 0) start.speed = start.speed * 0.4 + ((start.lastX - event.clientX) / cardStep() / dt) * 0.6;
+    start.lastX = event.clientX;
+    start.lastT = event.timeStamp;
+    pos = goal = clamp(start.from - dx / cardStep(), 0.25);
+    passCards();
   });
   const release = (event) => {
     if (!start || event.pointerId !== start.id) return;
-    const { dx } = start;
+    const { from, speed, lastT, x } = start;
     start = null;
     if (!dragged) return;
     stage.classList.remove("is-dragging");
-    if (event.type === "pointerup" && Math.abs(dx) > 45) move(dx < 0 ? 1 : -1);
-    else render();
+    const flick = event.type === "pointerup" && event.timeStamp - lastT < 80 ? speed * 220 : 0;
+    let target = Math.round(clamp(pos + flick));
+    // Um arraste curto, mas decidido, já passa um card.
+    const dx = event.clientX - x;
+    if (event.type === "pointerup" && target === Math.round(from) && Math.abs(dx) > 45) target = clamp(target - Math.sign(dx));
+    glide(target);
   };
   stage.addEventListener("pointerup", release);
   stage.addEventListener("pointercancel", release);
+
+  // Roda do mouse ou trackpad: rola livre e encaixa quando para.
+  gallery.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || shown.length < 2 || start) return;
+    if (event.target.closest(".card-details") && Math.abs(event.deltaY) > Math.abs(event.deltaX)) return;
+    const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const page = document.documentElement;
+    if (!sideways && page.scrollHeight > page.clientHeight + 1) return; // A página rola primeiro em telas baixas.
+    event.preventDefault();
+    const raw = sideways ? event.deltaX : event.deltaY;
+    const delta = raw * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? 300 : 1);
+    if (!delta) return;
+    glide(clamp(goal + delta / 220));
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => glide(clamp(delta > 0 ? Math.ceil(goal - 0.2) : Math.floor(goal + 0.2))), 150);
+  }, { passive: false });
+
   stage.addEventListener("click", (event) => {
     if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
   }, true);
 
   for (const arrow of arrows) arrow.onclick = () => move(Number(arrow.dataset.step));
   $("#openLab").onclick = () => { tick(14); if (!shown.length) { for (const b of filters) on.add(b.dataset.filter); applyFilters(); } open(shown.includes(current) ? current : shown[0]); };
-  $("#closeLab").onclick = () => { tick(); close(); };
+  // O logo do cabeçalho é a volta para o início, sem recarregar a página.
+  $(".experiment-brand").addEventListener("click", (event) => {
+    if (gallery.hidden || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    close();
+  });
   window.addEventListener("keydown", (event) => {
     if (gallery.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") move(1);
