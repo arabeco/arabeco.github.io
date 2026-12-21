@@ -157,8 +157,8 @@ const PHASES = {
     try { localStorage.setItem(HINT_KEY, "1"); } catch { /* Idem. */ }
   }
 
-  // Teste: ?leve abre a galeria sem desfoques nem sombras grandes, para comparar se são eles que piscam no celular.
-  document.body.classList.toggle("is-light", new URLSearchParams(location.search).has("leve"));
+  // No celular, sem desfoques nem sombras grandes: o Chrome do Android pisca ao redesenhá-los durante o movimento.
+  document.body.classList.toggle("is-light", matchMedia("(hover: none) and (pointer: coarse)").matches);
 
   const tick = (ms = 8) => { if ("vibrate" in navigator && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(ms); };
   const el = (tag, cls, text) => {
