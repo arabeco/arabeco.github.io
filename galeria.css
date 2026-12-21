@@ -107,6 +107,14 @@ body { overflow-x: clip; }
 .lab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lab-gallery-stage :is(button, a):focus-visible { outline: 2px solid #f4db9e; outline-offset: 3px; }
 
+/* Teste ?leve: sem desfoques, sem sombras desfocadas e sem máscara na tira de quadradinhos. */
+.is-light .lab-ambient { display: none; }
+.is-light .card-scene::before { filter: none; opacity: .35; }
+.is-light .card-face, .is-light .scene-item, .is-light .card-hint { box-shadow: none; }
+.is-light .scene-item { outline: 1px solid #ffffff45; }
+.is-light .thumb-row { mask-image: none; }
+.is-light .thumb img, .is-light .thumb.is-current img { box-shadow: none; }
+
 /* Slideshow do projeto */
 body:has(.lab-slides[open]) { overflow: hidden; }
 .lab-slides { width: min(920px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 26px; background: #0d0e14; color: #f6efe1; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 120px #000; }
