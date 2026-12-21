@@ -310,14 +310,17 @@ const PHASES = {
       arrow.hidden = shown.length < 2;
       arrow.disabled = Number(arrow.dataset.step) < 0 ? index <= 0 : index >= last();
     }
-    // Na tira rolável do celular, o quadradinho em destaque fica sempre à vista.
-    if (index >= 0) {
-      const strip = thumbs.parentElement, { thumb } = current;
-      const left = thumb.offsetLeft + thumb.offsetWidth / 2 - strip.clientWidth / 2;
-      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left, behavior: calm.matches ? "auto" : "smooth" });
-    }
-    ambient.style.backgroundImage = shown.length ? `url("${current.image}")` : "none";
     placeAll();
+  }
+
+  // O que é caro de redesenhar (fundo desfocado e a tira de quadradinhos) só muda com o carrossel parado.
+  function syncChrome() {
+    stage.classList.remove("is-moving");
+    ambient.style.backgroundImage = shown.length ? `url("${current.image}")` : "none";
+    const strip = thumbs.parentElement, { thumb } = current;
+    if (!shown.length || strip.scrollWidth <= strip.clientWidth) return;
+    const left = thumb.offsetLeft + thumb.offsetWidth / 2 - strip.clientWidth / 2;
+    strip.scrollTo({ left, behavior: calm.matches ? "auto" : "smooth" });
   }
 
   // Cada card que cruza o centro vira o destaque e dá um toque.
@@ -346,6 +349,7 @@ const PHASES = {
   function glide(target) {
     goal = target;
     if (calm.matches) { pos = goal; passCards(); if (Number.isInteger(goal)) settle(); return; }
+    stage.classList.add("is-moving");
     if (!frame) { lastTime = performance.now(); frame = requestAnimationFrame(animate); }
   }
   function stop() {
@@ -358,6 +362,7 @@ const PHASES = {
     current = project;
     pos = goal = Math.max(0, shown.indexOf(project));
     render();
+    syncChrome();
   }
 
   function closeCards() {
@@ -365,6 +370,7 @@ const PHASES = {
   }
 
   function settle() {
+    syncChrome();
     status.textContent = `${current.title}, ${shown.indexOf(current) + 1} de ${shown.length}`;
     document.title = `${current.title} · Beco's Lab`;
     history.replaceState({ gallery: true }, "", `#${current.slug}`);
@@ -542,7 +548,7 @@ const PHASES = {
       stop();
       start.from = pos + dx / cardStep();
       stage.setPointerCapture(event.pointerId);
-      stage.classList.add("is-dragging");
+      stage.classList.add("is-dragging", "is-moving");
     }
     const dt = event.timeStamp - start.lastT;
     if (dt > 0) start.speed = start.speed * 0.4 + ((start.lastX - event.clientX) / cardStep() / dt) * 0.6;

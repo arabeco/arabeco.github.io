@@ -14,7 +14,7 @@ body { overflow-x: clip; }
 .lab-open:hover .lab-open-hint { background: #d8b76a1a; }
 
 .lab-gallery { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; --tall: 1.2; --card: clamp(240px, min(80vw, (100dvh - 366px) / var(--tall)), 520px); }
-.lab-ambient { position: fixed; inset: -80px; z-index: -1; background: center / cover no-repeat; filter: blur(70px) saturate(1.2); opacity: .26; pointer-events: none; transition: background-image .6s; }
+.lab-ambient { position: fixed; inset: -80px; z-index: -1; background: center / cover no-repeat; filter: blur(70px) saturate(1.2); opacity: .26; pointer-events: none; transform: translateZ(0); }
 
 .thumb-row { display: flex; align-items: flex-start; justify-content: center; gap: 10px; max-width: 100%; padding: 4px 12px 0; }
 #labThumbs { display: flex; gap: 10px; }
@@ -46,7 +46,10 @@ body { overflow-x: clip; }
 .card-face { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: #0d0e14; box-shadow: 0 26px 70px #000b, inset 0 0 0 1px #ffffff1c; backface-visibility: hidden; -webkit-backface-visibility: hidden; user-select: none; }
 .card-front { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
 .card-shot { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 17px; }
-.card-scene { position: absolute; inset: 0; container-type: size; filter: grayscale(calc(min(var(--far, 0), 1) * .75)) blur(calc(var(--far, 0) * 2.2px)); }
+.card-scene { position: absolute; inset: 0; container-type: size; transition: filter .3s; }
+/* Os cards do lado perdem cor de uma vez, e não a cada quadro: no celular, refazer filtro durante o arraste pisca. */
+.lab-card:not(.is-current) .card-scene { filter: grayscale(.75); }
+.lab-card { will-change: transform, opacity; }
 .card-scene::before { content: ""; position: absolute; inset: -30px; background: linear-gradient(#0a0b1180, #0a0b1180), var(--art) center / cover no-repeat; filter: blur(16px) saturate(1.15); }
 .scene-item { position: absolute; display: block; overflow: hidden; }
 .scene-item img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -65,7 +68,7 @@ body { overflow-x: clip; }
 @media (hover: none) {
   .show-tap-hint .lab-card.is-current:not(.is-open) .card-hint { display: block; }
 }
-.lab-cards.is-dragging .card-copy { opacity: 0 !important; }
+.lab-cards.is-moving .card-copy, .lab-cards.is-moving .card-hint { opacity: 0 !important; transition: none; }
 .card-plate { display: flex; align-items: center; gap: 12px; padding: 2px 4px 0 2px; }
 .card-plate > img { flex: none; width: 50px; height: 50px; object-fit: cover; border-radius: 13px; }
 .card-plate h2 { flex: 1; min-width: 0; margin: 0; font: 700 1.3rem/1.15 "Space Grotesk", sans-serif; letter-spacing: -.01em; color: #fff7e4; }
@@ -186,5 +189,5 @@ body:has(.lab-slides[open]) { overflow: hidden; }
   .card-links > *, .card-links:has(> :nth-child(3)) > * { padding-inline: 6px; font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab-card, .card-copy, .thumb img, .lab-open img, .lab-ambient { transition: none; }
+  .lab-card, .card-copy, .card-scene, .thumb img, .lab-open img, .lab-ambient { transition: none; }
 }
