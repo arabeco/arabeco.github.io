@@ -75,7 +75,7 @@ const LAB_PROJECTS = [
     ],
   },
   {
-    slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/studio-youtube.jpg",
+    slug: "sabedoria-animada", track: "studio", title: "Sabedoria Animada", image: "assets/sabedoria-animada.jpg",
     frame: "stack",
     // Pilha de thumbs, da mais antiga para a mais nova; a última fica por cima. Vídeo novo: ponha a thumb no fim.
     screens: [
@@ -85,16 +85,31 @@ const LAB_PROJECTS = [
       "assets/studio/04-matrix-oculta.webp",
       "assets/studio/05-prisao-energetica.webp",
     ], level: 9,
-    text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
-    links: [
-      ["Sabedoria", "https://www.youtube.com/@SabedoriaAnimada1"],
-      ["Frequências", "https://www.youtube.com/@FrequenciasSagradas0"],
-    ],
+    text: "Histórias, filosofia e mistérios em vídeos animados.",
+    links: [["Ver canal", "https://www.youtube.com/@SabedoriaAnimada1"]],
     pages: [
-      ["Resumo", "Sabedoria Animada e Frequências Sagradas: duas frentes de produção para o YouTube."],
+      ["Resumo", "Sabedoria Animada: lições, histórias e mistérios contados em vídeos ilustrados."],
       ["Visão", "História, comportamento, filosofia, poder e mistérios entram em séries visuais."],
       ["Sistema", "Cada vídeo conecta conceitos em uma linha maior e pode influenciar os próximos temas."],
-      ["Estado", "Os dois canais estão no ar e seguem em desenvolvimento. Vídeo novo na Sabedoria Animada: O Segredo da Prisão Energética."],
+      ["Estado", "Canal no ar, com 5 vídeos. O mais novo: O Segredo da Prisão Energética."],
+    ],
+  },
+  {
+    slug: "frequencias-sagradas", track: "studio", title: "Frequências Sagradas", image: "assets/frequencias-sagradas.jpg",
+    frame: "stack",
+    // Mesma regra: vídeo novo vai no fim da lista.
+    screens: [
+      "assets/frequencias/01-sorte-liquida.webp",
+      "assets/frequencias/02-limpeza-completa.webp",
+      "assets/frequencias/03-luz-encarnada.webp",
+    ], level: 9,
+    text: "Meditações guiadas e afirmações com trilha e imagens.",
+    links: [["Ver canal", "https://www.youtube.com/@FrequenciasSagradas0"]],
+    pages: [
+      ["Resumo", "Frequências Sagradas: meditações guiadas e sessões de afirmações."],
+      ["Visão", "Cada sessão leva a uma jornada visual com voz, música e paisagens."],
+      ["Sistema", "Roteiro, voz e imagens seguem o mesmo método de produção do estúdio."],
+      ["Estado", "Canal no ar, com 3 vídeos. O mais novo: Luz Encarnada."],
     ],
   },
   {
