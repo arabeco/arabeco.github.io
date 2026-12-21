@@ -79,10 +79,11 @@ const LAB_PROJECTS = [
     frame: "stack",
     // Pilha de thumbs, da mais antiga para a mais nova; a última fica por cima. Vídeo novo: ponha a thumb no fim.
     screens: [
-      "assets/studio/01-matrix-oculta.webp",
-      "assets/studio/02-sorte-liquida.webp",
-      "assets/studio/03-luz-encarnada.webp",
-      "assets/studio/04-prisao-energetica.webp",
+      "assets/studio/01-anel-do-rei.webp",
+      "assets/studio/02-peso-do-copo.webp",
+      "assets/studio/03-arqueiro-cego.webp",
+      "assets/studio/04-matrix-oculta.webp",
+      "assets/studio/05-prisao-energetica.webp",
     ], level: 9,
     text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
     links: [
@@ -228,7 +229,7 @@ const PHASES = {
   function sceneOf(project, screens, frame = project.frame) {
     const scene = el("div", `card-scene scene-${frame}`);
     scene.style.setProperty("--art", `url("${project.image}")`);
-    const visible = frame === "stack" ? screens.slice(-4) : screens;
+    const visible = frame === "stack" ? screens.slice(-5) : screens;
     visible.forEach((src, index) => {
       const screen = el("span", "scene-item");
       if (frame === "stack") {

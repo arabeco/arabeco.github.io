@@ -57,7 +57,7 @@ body { overflow-x: clip; }
 .scene-video .scene-item + .scene-item { top: 71%; left: 55%; transform: translate(-50%, -50%) rotate(3deg); }
 .scene-art .scene-item { inset: 0; }
 /* Pilha de thumbs: a mais nova na frente e embaixo; as anteriores sobem, diminuem e inclinam para lados alternados. */
-.scene-stack .scene-item { --w: min(84cqw, 118cqh); width: var(--w); aspect-ratio: 16 / 9; top: 60%; left: 50%; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff45, 0 14px 30px #000b; transform: translate(-50%, -50%) translateY(calc(var(--k) * -12cqh)) scale(calc(1 - var(--k) * .07)) rotate(calc(var(--r) * var(--k) * 2.4deg)); }
+.scene-stack .scene-item { --w: min(84cqw, 118cqh); width: var(--w); aspect-ratio: 16 / 9; top: 64%; left: 50%; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff45, 0 14px 30px #000b; transform: translate(-50%, -50%) translateY(calc(var(--k) * -9.5cqh)) scale(calc(1 - var(--k) * .06)) rotate(calc(var(--r) * var(--k) * 2deg)); }
 /* O texto e os botões só aparecem com o mouse em cima, no foco do teclado ou no primeiro toque. */
 .card-copy { position: absolute; inset: auto 0 0; padding: 64px 14px 14px; background: linear-gradient(transparent, #07080cf0 56px, #07080cfc); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .22s, transform .22s; }
 .lab-card.is-current.is-open .card-copy, .lab-card.is-current .card-copy:has(:focus-visible) { opacity: 1; transform: none; pointer-events: auto; }
