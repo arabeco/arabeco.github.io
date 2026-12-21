@@ -76,7 +76,14 @@ const LAB_PROJECTS = [
   },
   {
     slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/studio-youtube.jpg",
-    frame: "video", screens: ["assets/telas/studio-1.webp", "assets/telas/studio-2.webp?v=2"], level: 9,
+    frame: "stack",
+    // Pilha de thumbs, da mais antiga para a mais nova; a última fica por cima. Vídeo novo: ponha a thumb no fim.
+    screens: [
+      "assets/studio/01-matrix-oculta.webp",
+      "assets/studio/02-sorte-liquida.webp",
+      "assets/studio/03-luz-encarnada.webp",
+      "assets/studio/04-prisao-energetica.webp",
+    ], level: 9,
     text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
     links: [
       ["Sabedoria", "https://www.youtube.com/@SabedoriaAnimada1"],
@@ -221,12 +228,18 @@ const PHASES = {
   function sceneOf(project, screens, frame = project.frame) {
     const scene = el("div", `card-scene scene-${frame}`);
     scene.style.setProperty("--art", `url("${project.image}")`);
-    for (const src of screens) {
+    const visible = frame === "stack" ? screens.slice(-4) : screens;
+    visible.forEach((src, index) => {
       const screen = el("span", "scene-item");
+      if (frame === "stack") {
+        const depth = visible.length - 1 - index;
+        screen.style.setProperty("--k", String(depth));
+        screen.style.setProperty("--r", `${depth % 2 ? -1 : 1}`);
+      }
       const image = el("img"); image.src = src; image.alt = ""; image.draggable = false;
       screen.append(image);
       scene.append(screen);
-    }
+    });
     return scene;
   }
 
@@ -456,9 +469,12 @@ const PHASES = {
   let slideIndex = 0;
 
   function slideScene(project, index) {
-    const [first, second = first] = project.screens;
-    if (index === 1) return sceneOf(project, [first]);
-    if (index === 2) return sceneOf(project, [second]);
+    // Na pilha, Visão e Sistema mostram os dois vídeos mais novos.
+    const stack = project.frame === "stack";
+    const [first, second = first] = stack ? [...project.screens].reverse() : project.screens;
+    const single = stack ? "video" : project.frame;
+    if (index === 1) return sceneOf(project, [first], single);
+    if (index === 2) return sceneOf(project, [second], single);
     if (index === 3) return sceneOf(project, [project.image], "art");
     return sceneOf(project, project.screens);
   }
