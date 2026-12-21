@@ -76,7 +76,7 @@ const LAB_PROJECTS = [
   },
   {
     slug: "studio", track: "studio", title: "Studio / YouTube", image: "assets/studio-youtube.jpg",
-    frame: "video", screens: ["assets/telas/studio-1.webp", "assets/telas/studio-2.webp"], level: 9,
+    frame: "video", screens: ["assets/telas/studio-1.webp", "assets/telas/studio-2.webp?v=2"], level: 9,
     text: "Vídeos dos canais Sabedoria Animada e Frequências Sagradas.",
     links: [
       ["Sabedoria", "https://www.youtube.com/@SabedoriaAnimada1"],
@@ -86,7 +86,7 @@ const LAB_PROJECTS = [
       ["Resumo", "Sabedoria Animada e Frequências Sagradas: duas frentes de produção para o YouTube."],
       ["Visão", "História, comportamento, filosofia, poder e mistérios entram em séries visuais."],
       ["Sistema", "Cada vídeo conecta conceitos em uma linha maior e pode influenciar os próximos temas."],
-      ["Estado", "Os dois canais estão no ar e seguem em desenvolvimento."],
+      ["Estado", "Os dois canais estão no ar e seguem em desenvolvimento. Vídeo novo na Sabedoria Animada: O Segredo da Prisão Energética."],
     ],
   },
   {
