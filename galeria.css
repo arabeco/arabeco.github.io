@@ -41,14 +41,12 @@ body { overflow-x: clip; }
 .lab-cards.is-opening .lab-card { transition: transform .55s cubic-bezier(.2, .85, .25, 1), opacity .35s; }
 .lab-cards.is-dealing .lab-card { transform: scale(.45) !important; opacity: 0 !important; }
 .lab-card:not(.is-current) { cursor: pointer; }
-.lab-card::after { content: ""; position: absolute; inset: 0; border-radius: 26px; background: #05060a; opacity: calc(var(--far, 0) * .3); pointer-events: none; }
+.card-shade { position: absolute; inset: 0; z-index: 2; border-radius: 26px; background: #05060a; opacity: 0; pointer-events: none; will-change: opacity; }
 .card-inner { position: absolute; inset: 0; }
 .card-face { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: #0d0e14; box-shadow: 0 26px 70px #000b, inset 0 0 0 1px #ffffff1c; user-select: none; }
 .card-front { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
 .card-shot { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 17px; }
-.card-scene { position: absolute; inset: 0; container-type: size; transition: filter .3s; }
-/* Os cards do lado perdem cor de uma vez, e não a cada quadro: no celular, refazer filtro durante o arraste pisca. */
-.lab-card:not(.is-current) .card-scene { filter: grayscale(.75); }
+.card-scene { position: absolute; inset: 0; container-type: size; }
 .lab-card { will-change: transform, opacity; }
 .card-scene::before { content: ""; position: absolute; inset: -30px; background: linear-gradient(#0a0b1180, #0a0b1180), var(--art) center / cover no-repeat; filter: blur(16px) saturate(1.15); }
 .scene-item { position: absolute; display: block; overflow: hidden; }
@@ -189,5 +187,5 @@ body:has(.lab-slides[open]) { overflow: hidden; }
   .card-links > *, .card-links:has(> :nth-child(3)) > * { padding-inline: 6px; font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab-card, .card-copy, .card-scene, .thumb img, .lab-open img, .lab-ambient { transition: none; }
+  .lab-card, .card-copy, .thumb img, .lab-open img, .lab-ambient { transition: none; }
 }

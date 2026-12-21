@@ -259,7 +259,8 @@ const PHASES = {
     front.append(nameplate(project), shot);
 
     inner.append(front);
-    card.append(inner);
+    const shade = el("span", "card-shade");
+    card.append(inner, shade);
     // No celular, o primeiro toque mostra o texto e os botões; outro toque fora deles esconde.
     card.onclick = (event) => {
       if (dragged) return;
@@ -270,7 +271,7 @@ const PHASES = {
       }
     };
     stage.append(card);
-    Object.assign(project, { thumb, card, inner, more });
+    Object.assign(project, { thumb, card, inner, more, shade });
   }
 
   const last = () => shown.length - 1;
@@ -287,7 +288,8 @@ const PHASES = {
     style.opacity = String(opacity);
     // Fica só transparente, sem sumir: ao reaparecer, o celular não precisa redesenhar a imagem.
     style.pointerEvents = opacity ? "" : "none";
-    style.setProperty("--far", String(Math.min(far, 2)));
+    // Escurece os cards do lado mexendo só na opacidade de uma camada própria: o celular não redesenha a imagem.
+    project.shade.style.opacity = String(Math.min(far, 1.6) * 0.38);
   }
 
   function placeAll() {
