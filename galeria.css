@@ -107,6 +107,12 @@ body { overflow-x: clip; }
 .lab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lab-gallery-stage :is(button, a):focus-visible { outline: 2px solid #f4db9e; outline-offset: 3px; }
 
+/* Carrossel do celular: rolagem lateral nativa, cards lado a lado e encaixe no centro feito pelo navegador. */
+.is-native .lab-cards { box-sizing: border-box; display: flex; align-items: stretch; gap: 14px; width: 100vw; overflow-x: auto; overflow-y: hidden; padding-inline: calc((100vw - var(--card)) / 2); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; perspective: none; touch-action: auto; cursor: auto; }
+.is-native .lab-cards::-webkit-scrollbar { display: none; }
+.is-native .lab-card { position: relative; inset: auto; flex: 0 0 var(--card); height: 100%; scroll-snap-align: center; will-change: auto; }
+.is-native .card-shade { display: none; }
+
 /* Slideshow do projeto */
 body:has(.lab-slides[open]) { overflow: hidden; }
 .lab-slides { width: min(920px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 26px; background: #0d0e14; color: #f6efe1; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 120px #000; }
