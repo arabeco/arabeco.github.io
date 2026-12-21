@@ -138,11 +138,6 @@ const PHASES = {
   const on = new Set(["apps", "studio", "info"]);
   let shown = LAB_PROJECTS.slice();
   let current = LAB_PROJECTS[0];
-  // No celular, o carrossel é a rolagem lateral nativa do navegador: sem 3D, sem transparência e sem animação
-  // feita quadro a quadro, que faziam a tela piscar. ?nativo força esse modo no computador, para testar.
-  const NATIVE = matchMedia("(hover: none) and (pointer: coarse)").matches || new URLSearchParams(location.search).has("nativo");
-  document.body.classList.toggle("is-native", NATIVE);
-  let scrollTimer = 0;
   let pos = 0; // Posição contínua do carrossel; inteiro = card parado no centro.
   let goal = 0;
   let frame = 0;
@@ -283,7 +278,6 @@ const PHASES = {
   const clamp = (value, slack = 0) => Math.max(-slack, Math.min(last() + slack, value));
 
   function place(project, offset) {
-    if (NATIVE) return;
     const far = Math.abs(offset), side = Math.sign(offset);
     const near = Math.min(far, 1), rest = Math.max(far - 1, 0);
     const { style } = project.card;
@@ -355,16 +349,8 @@ const PHASES = {
     frame = 0;
     if (Number.isInteger(goal)) settle();
   }
-  function centerOf(project) {
-    return project.card.offsetLeft - (stage.clientWidth - project.card.offsetWidth) / 2;
-  }
   function glide(target) {
     goal = target;
-    if (NATIVE) {
-      const project = shown[Math.round(clamp(target))];
-      if (project) stage.scrollTo({ left: centerOf(project), behavior: calm.matches ? "auto" : "smooth" });
-      return;
-    }
     if (calm.matches) { pos = goal; passCards(); if (Number.isInteger(goal)) settle(); return; }
     stage.classList.add("is-moving");
     if (!frame) { lastTime = performance.now(); frame = requestAnimationFrame(animate); }
@@ -379,7 +365,6 @@ const PHASES = {
     current = project;
     pos = goal = Math.max(0, shown.indexOf(project));
     render();
-    if (NATIVE && shown.length) stage.scrollTo({ left: centerOf(current), behavior: "auto" });
     syncChrome();
   }
 
@@ -437,7 +422,7 @@ const PHASES = {
     document.body.classList.add("gallery-open");
     if (wasClosed && push) history.pushState({ gallery: true }, "", `#${project.slug}`);
     jump(project);
-    if (wasClosed && !calm.matches && !NATIVE) {
+    if (wasClosed && !calm.matches) {
       // Os cards saem empilhados do lugar do logo e se abrem em leque.
       stage.classList.add("is-dealing");
       stage.getBoundingClientRect();
@@ -554,7 +539,7 @@ const PHASES = {
   const cardStep = () => (current.card.offsetWidth || 1) * 0.7;
   stage.addEventListener("pointerdown", (event) => {
     dragged = false;
-    if (NATIVE || event.button !== 0 || shown.length < 2) return;
+    if (event.button !== 0 || shown.length < 2) return;
     start = { id: event.pointerId, x: event.clientX, y: event.clientY, from: pos, lastX: event.clientX, lastT: event.timeStamp, speed: 0 };
   });
   stage.addEventListener("pointermove", (event) => {
@@ -593,7 +578,7 @@ const PHASES = {
 
   // Roda do mouse ou trackpad: rola livre e encaixa quando para.
   gallery.addEventListener("wheel", (event) => {
-    if (NATIVE || event.ctrlKey || shown.length < 2 || start) return;
+    if (event.ctrlKey || shown.length < 2 || start) return;
     const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
     const page = document.documentElement;
     if (!sideways && page.scrollHeight > page.clientHeight + 1) return; // A página rola primeiro em telas baixas.
@@ -605,27 +590,6 @@ const PHASES = {
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(() => glide(clamp(delta > 0 ? Math.ceil(goal - 0.2) : Math.floor(goal + 0.2))), 150);
   }, { passive: false });
-
-  // Rolagem nativa: o card mais perto do centro vira o destaque; quando a rolagem para, o resto acompanha.
-  stage.addEventListener("scroll", () => {
-    if (!NATIVE || !shown.length) return;
-    const middle = stage.scrollLeft + stage.clientWidth / 2;
-    let nearest = current, best = Infinity;
-    for (const project of shown) {
-      const gap = Math.abs(project.card.offsetLeft + project.card.offsetWidth / 2 - middle);
-      if (gap < best) { best = gap; nearest = project; }
-    }
-    stage.classList.add("is-moving");
-    if (nearest !== current) {
-      closeCards();
-      current = nearest;
-      tick();
-      render();
-    }
-    pos = goal = shown.indexOf(current);
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(settle, 140);
-  }, { passive: true });
 
   stage.addEventListener("click", (event) => {
     if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
