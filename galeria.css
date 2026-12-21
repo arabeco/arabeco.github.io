@@ -36,14 +36,14 @@ body { overflow-x: clip; }
 .card-stage { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); flex: 1; display: grid; place-items: center; min-height: calc(var(--card) * var(--tall) + 24px); }
 .lab-cards { position: relative; width: var(--card); height: calc(var(--card) * var(--tall)); perspective: 1300px; touch-action: pan-y; cursor: grab; }
 .lab-cards.is-dragging { cursor: grabbing; }
-.lab-card { position: absolute; inset: 0; perspective: 1500px; }
+.lab-card { position: absolute; inset: 0; }
 .lab-card[hidden] { display: none; }
 .lab-cards.is-opening .lab-card { transition: transform .55s cubic-bezier(.2, .85, .25, 1), opacity .35s; }
 .lab-cards.is-dealing .lab-card { transform: scale(.45) !important; opacity: 0 !important; }
 .lab-card:not(.is-current) { cursor: pointer; }
 .lab-card::after { content: ""; position: absolute; inset: 0; border-radius: 26px; background: #05060a; opacity: calc(var(--far, 0) * .3); pointer-events: none; }
 .card-inner { position: absolute; inset: 0; }
-.card-face { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: #0d0e14; box-shadow: 0 26px 70px #000b, inset 0 0 0 1px #ffffff1c; backface-visibility: hidden; -webkit-backface-visibility: hidden; user-select: none; }
+.card-face { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; background: #0d0e14; box-shadow: 0 26px 70px #000b, inset 0 0 0 1px #ffffff1c; user-select: none; }
 .card-front { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
 .card-shot { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 17px; }
 .card-scene { position: absolute; inset: 0; container-type: size; transition: filter .3s; }

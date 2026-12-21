@@ -285,7 +285,8 @@ const PHASES = {
     style.zIndex = String(40 - Math.round(far * 4));
     const opacity = Math.max(0, Math.min(1, 3 - far));
     style.opacity = String(opacity);
-    style.visibility = opacity ? "visible" : "hidden";
+    // Fica só transparente, sem sumir: ao reaparecer, o celular não precisa redesenhar a imagem.
+    style.pointerEvents = opacity ? "" : "none";
     style.setProperty("--far", String(Math.min(far, 2)));
   }
 
