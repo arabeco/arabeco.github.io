@@ -1,36 +1,22 @@
-/* Cabeçalho compartilhado: Live e Trabalhe comigo (ver cabecalho.js). */
-.experiment-nav { align-items: center; }
-
-.work-pill,
+/* Botões fixos: Live (alto) e Trabalhe comigo (estrela embaixo). Ver cabecalho.js. */
 .live-pill {
+  position: fixed;
+  top: 24px;
+  right: 22px;
+  z-index: 40;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 32px;
-  padding: 0 11px;
+  min-height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
-  font: inherit;
-  font-size: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.work-pill {
-  color: #1a1408;
-  background: linear-gradient(180deg, #f2d891, #d8b76a);
-  border: 0;
-  font-weight: 700;
-  box-shadow: 0 4px 14px #d8b76a33;
-}
-.work-pill svg { width: 16px; height: 16px; flex: none; }
-.work-pill:hover { filter: brightness(1.06); }
-
-.live-pill {
-  color: rgba(246, 239, 225, 0.5);
-  background: rgba(255, 255, 255, 0.032);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(246, 239, 225, 0.55);
+  background: rgba(5, 7, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: .86rem;
   font-weight: 600;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: color .3s, border-color .3s, background .3s;
 }
 .live-dot {
@@ -43,7 +29,7 @@
 }
 .live-pill.is-live {
   color: #d9ffe8;
-  background: #1f6b3f33;
+  background: #0f2a1ce6;
   border-color: #4ade8099;
 }
 .live-pill.is-live .live-dot {
@@ -56,7 +42,38 @@
   100% { box-shadow: 0 0 0 0 #4ade8000; }
 }
 
-.work-pill:focus-visible,
+.work-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 54px;
+  min-width: 54px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  color: #1a1408;
+  background: linear-gradient(180deg, #f2d891, #d8b76a);
+  box-shadow: 0 0 0 1px #f4db9e, 0 10px 30px #00000080, 0 0 24px #d8b76a40;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.work-fab svg { width: 24px; height: 24px; flex: none; fill: currentColor; stroke-width: 1.2; }
+.work-fab span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width .3s ease, margin .3s ease;
+}
+.work-fab:hover span,
+.work-fab:focus-visible span { max-width: 160px; margin-left: 8px; }
+
+.work-fab:focus-visible,
 .live-pill:focus-visible,
 .work-close:focus-visible,
 .work-send:focus-visible { outline: 2px solid #f2d891; outline-offset: 2px; }
@@ -137,11 +154,8 @@ body:has(.work-modal[open]) { overflow: hidden; }
 .work-send svg { width: 18px; height: 18px; }
 
 @media (max-width: 640px) {
-  .work-pill, .live-pill { min-height: 28px; padding: 0 8px; gap: 5px; }
-  .work-pill span { display: none; }
-  .work-pill { padding: 0 7px; }
-  .live-pill { border: 0; background: transparent; }
-  .live-pill.is-live { background: #1f6b3f33; }
+  .live-pill { top: 18px; right: 14px; min-height: 30px; padding: 0 10px; font-size: .76rem; }
+  .work-fab { right: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); height: 50px; min-width: 50px; padding: 0 13px; }
   .work-grid { grid-template-columns: 1fr; }
   .work-body { padding: 22px 18px 20px; }
 }
@@ -152,5 +166,6 @@ body:has(.work-modal[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .work-modal[open] { animation: none; }
+  .work-fab span { transition: none; }
   .live-pill.is-live .live-dot { animation: none; }
 }

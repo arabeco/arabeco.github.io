@@ -1,14 +1,13 @@
-// Cabeçalho compartilhado (home, News e Método):
-// - "Live": fica apagado e acende verde quando a Twitch está ao vivo.
-// - "Trabalhe comigo": abre o formulário de contato por cima da página.
+// Botões fixos da home, News e Método:
+// - "Live" (canto de cima): fica apagado e acende verde quando a Twitch está ao vivo.
+// - Estrela "Trabalhe comigo" (canto de baixo): abre o formulário de contato.
 (() => {
   const TWITCH = "arabeco1";
   // E-mail que recebe os pedidos do "Trabalhe comigo".
   const WORK_EMAIL = "misterxhermit@gmail.com";
   const SERVICES = ["Apps e MVPs", "Sites e dashboards", "UX de produto", "Vídeo e visual"];
 
-  const nav = document.querySelector(".stage-topline .experiment-nav");
-  if (!nav) return;
+  if (!document.querySelector(".stage-topline")) return;
 
   const svg = (paths) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -44,11 +43,12 @@
   // ---- Trabalhe comigo ----
   const workBtn = document.createElement("button");
   workBtn.type = "button";
-  workBtn.className = "work-pill";
+  workBtn.className = "work-fab";
   workBtn.setAttribute("aria-haspopup", "dialog");
-  workBtn.innerHTML = `${svg('<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 12.5h17"/>')}<span>Trabalhe comigo</span>`;
+  workBtn.setAttribute("aria-label", "Trabalhe comigo");
+  workBtn.innerHTML = `${svg('<path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/>')}<span>Trabalhe comigo</span>`;
 
-  nav.append(workBtn, live);
+  document.body.append(live, workBtn);
 
   const modal = document.createElement("dialog");
   modal.className = "work-modal";
