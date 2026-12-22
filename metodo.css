@@ -1,0 +1,59 @@
+/* Método: a régua em escada, do 10 no topo ao 1 embaixo. Base da página e modal em news.css. */
+.plate-badge { flex: none; display: grid; align-content: center; justify-items: center; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(#14151d 0 62%, transparent 64%), conic-gradient(#e2c078 calc(var(--level) * 10%), #ffffff24 0); color: #f4db9e; line-height: 1; }
+.plate-badge small { font-size: .62rem; color: #c9c2b4; }
+.plate-badge strong { margin-top: 1px; font: 700 1.12rem/1 "Space Grotesk", sans-serif; }
+
+.method-page .news-head p { max-width: 52ch; line-height: 1.5; }
+
+.method-switch { display: flex; gap: 8px; width: min(620px, 100%); }
+.method-switch button { min-height: 40px; padding: 6px 18px; border: 1px solid #ffffff24; border-radius: 999px; background: none; color: #948e82; font: 600 .9rem "Space Grotesk", sans-serif; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.method-switch button[aria-pressed="true"] { border-color: #d8b76a; background: #d8b76a1f; color: #f4db9e; }
+.method-switch button:focus-visible { outline: 2px solid #f4db9e; outline-offset: 2px; }
+.method-note { width: min(620px, 100%); margin: 12px 0 18px; color: #8f897d; font-size: .9rem; }
+
+/* Trilho vertical ligando as bolinhas: a escada que o projeto sobe. */
+.method-ladder { position: relative; display: grid; gap: 8px; width: min(620px, 100%); margin: 0; padding: 0; list-style: none; }
+.method-ladder::before { content: ""; position: absolute; top: 30px; bottom: 30px; left: 37px; width: 2px; background: linear-gradient(#e2c078, #e2c07826); }
+.method-step { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 9px 14px; border: 1px solid #ffffff14; border-radius: 16px; background: #0d0e14d9; color: #f6efe1; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .2s cubic-bezier(.2, .8, .2, 1); }
+.method-step:hover { border-color: #d8b76a80; background: #11121ae6; transform: translateX(3px); }
+.method-step:active { transform: scale(.985); }
+.method-step:focus-visible { outline: 2px solid #f4db9e; outline-offset: 3px; }
+.method-copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.method-copy strong { font: 700 1.08rem/1.2 "Space Grotesk", sans-serif; color: #fff7e4; }
+.method-copy span { color: #a9a294; font-size: .88rem; line-height: 1.35; }
+
+.method-faces { display: flex; flex: none; gap: 6px; }
+.method-faces img { display: block; width: 30px; height: 30px; object-fit: cover; border-radius: 9px; border: 2px solid #d8b76acc; }
+
+.method-rules { width: min(620px, 100%); margin: 26px 0 64px; padding: 18px 20px; border: 1px solid #ffffff14; border-radius: 16px; background: #0d0e1499; }
+.method-rules h2 { margin: 0 0 10px; font: 700 1.05rem "Space Grotesk", sans-serif; color: #f4db9e; }
+.method-rules ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #c9c2b4; font-size: .94rem; line-height: 1.5; }
+
+/* Modal do nível */
+.level-head { display: flex; align-items: center; gap: 14px; padding-right: 52px; }
+.level-head .plate-badge { width: 58px; height: 58px; }
+.level-head .plate-badge strong { font-size: 1.35rem; }
+.level-kicker { color: #8f897d; font-size: .86rem; }
+.level-head h2 { margin-top: 2px; }
+.level-items { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: #d6cfc0; font-size: 1rem; line-height: 1.5; }
+.level-items li::marker { color: #d8b76a; }
+.level-gate { padding: 14px 16px; border-radius: 14px; background: #e2c0781a; box-shadow: inset 0 0 0 1px #e2c0784d; }
+.level-gate span { color: #d8b76a; font-size: .82rem; font-weight: 600; }
+.level-gate p { margin-top: 4px; color: #fff7e4; font-weight: 600; }
+.news-modal-body .level-shared { color: #8f897d; font-size: .9rem; }
+.level-projects { display: grid; gap: 10px; }
+.level-projects > span { color: #8f897d; font-size: .86rem; }
+.level-projects .method-faces { flex-wrap: wrap; gap: 8px; }
+.level-projects .method-face { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px 4px 5px; border: 1px solid #ffffff24; border-radius: 999px; color: #f6efe1; font-size: .9rem; text-decoration: none; }
+.level-projects .method-face:hover { border-color: #d8b76a; color: #f4db9e; }
+.level-projects .method-face img { border-radius: 50%; }
+
+@media (max-width: 640px) {
+  .method-step { gap: 12px; padding: 8px 12px; }
+  .method-ladder::before { left: 35px; }
+  .method-copy span { font-size: .82rem; }
+  .method-faces img { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .method-step { transition: none; }
+}

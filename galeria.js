@@ -43,7 +43,7 @@ const LAB_PROJECTS = [
     slug: "kingsworld", track: "apps", title: "KingsWorld", image: "assets/kingsworld.jpg",
     frame: "phone", screens: ["assets/telas/kingsworld-1.webp", "assets/telas/kingsworld-2.webp"], level: 5,
     text: "Administre recursos, proteja pessoas e expanda o seu território.",
-    app: { site: null, download: null },
+    app: { site: "https://king-s-world-three.vercel.app/jogar", siteLabel: "Jogar o teste", download: null },
     pages: [
       ["Resumo", "Um jogo mobile de estratégia em mundos sazonais."],
       ["Visão", "Cada jogador lidera um reino, escolhe um rei, desenvolve cidades, recruta heróis, explora o mapa e tenta acumular influência."],
@@ -102,6 +102,7 @@ const LAB_PROJECTS = [
       "assets/frequencias/01-sorte-liquida.webp",
       "assets/frequencias/02-limpeza-completa.webp",
       "assets/frequencias/03-luz-encarnada.webp",
+      "assets/frequencias/04-selo-13-dimensao.webp",
     ], level: 9,
     text: "Meditações guiadas e afirmações com trilha e imagens.",
     links: [["Ver canal", "https://www.youtube.com/@FrequenciasSagradas0"]],
@@ -109,7 +110,7 @@ const LAB_PROJECTS = [
       ["Resumo", "Frequências Sagradas: meditações guiadas e sessões de afirmações."],
       ["Visão", "Cada sessão leva a uma jornada visual com voz, música e paisagens."],
       ["Sistema", "Roteiro, voz e imagens seguem o mesmo método de produção do estúdio."],
-      ["Estado", "Canal no ar, com 3 vídeos. O mais novo: Luz Encarnada."],
+      ["Estado", "Canal no ar, com 4 vídeos. O mais novo: Selo da 13ª Dimensão."],
     ],
   },
   {
@@ -145,6 +146,8 @@ const PHASES = {
 };
 
 (() => {
+  // Outras páginas (como o Método) carregam este arquivo só pelos dados acima.
+  if (!document.getElementById("labCards")) return;
   const $ = (selector) => document.querySelector(selector);
   const home = $("#labHome");
   const gallery = $("#labGallery");
@@ -194,7 +197,8 @@ const PHASES = {
   function linkRow(project) {
     const row = el("div", "card-links");
     for (const [label, url] of project.links || []) {
-      const a = el("a", "card-cta", label);
+      const a = el("a", "card-cta");
+      a.innerHTML = `${svgIcon("link")}<span></span>`; a.lastChild.textContent = label;
       a.href = url; a.target = "_blank"; a.rel = "noopener"; a.draggable = false;
       row.append(a);
     }
@@ -204,11 +208,23 @@ const PHASES = {
   const ICONS = {
     site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/>',
     download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+    link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   };
+  const svgIcon = (kind) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[kind]}</svg>`;
+  // Botão de site: com texto e símbolo de link, para não confundir com abrir o card.
+  function siteButton(url, title, label = "Visitar o site") {
+    const button = el(url ? "a" : "button", url ? "card-cta" : "card-cta is-off");
+    button.innerHTML = `${svgIcon("link")}<span></span>`;
+    button.lastChild.textContent = url ? label : "Site em breve";
+    button.setAttribute("aria-label", url ? `Visitar o site do ${title}` : `Site do ${title} em breve`);
+    if (url) { button.href = url; button.target = "_blank"; button.rel = "noopener"; button.draggable = false; }
+    else { button.type = "button"; button.disabled = true; }
+    return button;
+  }
   // Botão só com símbolo; sem endereço, aparece apagado.
   function iconButton(kind, url, label) {
     const button = el(url ? "a" : "button", "card-icon");
-    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[kind]}</svg>`;
+    button.innerHTML = svgIcon(kind);
     const name = url ? label : `${label} (em breve)`;
     button.setAttribute("aria-label", name);
     button.title = name;
@@ -275,35 +291,33 @@ const PHASES = {
     const scene = sceneOf(project, project.screens);
     const copy = el("div", "card-copy");
     const actions = linkRow(project);
-    const more = el("button", project.links ? "card-more" : "card-more card-open", "Abrir"); more.type = "button";
-    more.onclick = () => openSlides(project);
-    actions.append(more);
     if (project.app) {
       actions.classList.add("is-app");
       actions.append(
-        iconButton("site", project.app.site, `Site do ${project.title}`),
+        siteButton(project.app.site, project.title, project.app.siteLabel),
         iconButton("download", project.app.download, `Baixar o ${project.title}`),
       );
     }
     copy.append(el("p", "", project.text), actions);
     const shot = el("div", "card-shot");
-    shot.append(scene, copy, el("span", "card-hint", "Toque para ver mais"));
+    shot.append(scene, copy, el("span", "card-hint", "Toque para abrir"));
     front.append(nameplate(project), shot);
 
     inner.append(front);
     const shade = el("span", "card-shade");
     card.append(inner, shade);
-    // No celular, o primeiro toque mostra o texto e os botões; outro toque fora deles esconde.
+    // Clicar no card do centro abre o slideshow; os botões de link levam para fora.
+    card.tabIndex = 0;
     card.onclick = (event) => {
-      if (dragged) return;
+      if (dragged || event.target.closest("button, a")) return;
       if (project !== current) goTo(project);
-      else if (event.pointerType !== "mouse" && !event.target.closest("button, a")) {
-        card.classList.toggle("is-open");
-        learnTap();
-      }
+      else { learnTap(); openSlides(project); }
+    };
+    card.onkeydown = (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card && project === current) { event.preventDefault(); openSlides(project); }
     };
     stage.append(card);
-    Object.assign(project, { thumb, card, inner, more, shade });
+    Object.assign(project, { thumb, card, inner, shade });
   }
 
   const last = () => shown.length - 1;
@@ -401,7 +415,6 @@ const PHASES = {
   }
 
   function closeCards() {
-    for (const project of LAB_PROJECTS) project.card.classList.remove("is-open");
   }
 
   function settle() {
@@ -529,7 +542,7 @@ const PHASES = {
       return tab;
     }));
     const links = project.app
-      ? [["Visitar o site", project.app.site], ["Baixar", project.app.download]].filter(([, url]) => url)
+      ? [[project.app.siteLabel || "Visitar o site", project.app.site], ["Baixar", project.app.download]].filter(([, url]) => url)
       : project.links;
     const share = el("button", "card-more", "Compartilhar"); share.type = "button";
     share.onclick = () => shareProject(project, share);

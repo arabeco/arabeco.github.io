@@ -3,83 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="News do Beco's Lab: registros curtos sobre fases, sistemas e decisões do laborat&oacute;rio."
-    />
-    <title>News  ·  Beco's Lab</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="description" content="News do Beco's Lab: o que está saindo nos apps, nos canais e no site." />
+    <title>News · Beco's Lab</title>
+    <link rel="stylesheet" href="landing-experimento.css" />
+    <link rel="stylesheet" href="cabecalho.css?v=9bfb6736" />
+    <link rel="stylesheet" href="news.css?v=dfc02700" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" />
   </head>
-  <body class="static-page">
-    <div class="constellation-bg" aria-hidden="true"></div>
-
-    <header class="site-header" aria-label="Navega&ccedil;&atilde;o principal">
-      <a class="site-brand" href="index.html">
-        <span class="site-brand-mark">
-          <img src="assets/becoslab.jpg" alt="" />
-        </span>
-        <span class="site-brand-copy">
-          <strong>Beco's Lab</strong>
-          </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Seções do site">
-        <a href="index.html">Home</a>
-        <a href="news.html" aria-current="page">News</a>
-        <a href="metodo.html">M&eacute;todo</a>
-      </nav>
-
-      <div class="site-header-actions">
-        <a class="support-trigger" href="index.html#contactScreen">
-          <span>Apoie</span>
+  <body class="news-page">
+    <main class="news-shell">
+      <header class="stage-topline news-topline">
+        <a class="experiment-brand" href="index.html" aria-label="Beco's Lab">
+          <span class="brand-orb"><img src="assets/becoslab.jpg" alt="" /></span>
+          <span>Beco's Lab</span>
         </a>
+        <nav class="experiment-nav" aria-label="Caminhos do Lab">
+          <a href="news.html" aria-current="page">News</a>
+          <a href="metodo.html">M&eacute;todo</a>
+        </nav>
+      </header>
+
+      <div class="news-head">
+        <h1>News</h1>
+        <p>O que saiu, o que mudou e o que vem por a&iacute;.</p>
       </div>
-    </header>
 
-    <main class="static-shell" aria-label="News do Beco's Lab">
-      <article class="static-card">
-        <h1>Logs do laborat&oacute;rio.</h1>
-        <p class="static-intro">Registros curtos, separados por sistema. Clique no topo de cada card para abrir a leitura.</p>
+      <section class="news-feed" id="newsFeed" aria-label="Posts"></section>
 
-        <section class="log-stack" aria-label="Logs publicados">
-          <details class="log-card">
-            <summary>
-              <span>20 Abril 2026  ·  Glyph</span>
-              <h2>Glyph entrou em valida&ccedil;&atilde;o cont&iacute;nua.</h2>
-              <p>Infra, estado e uso real j&aacute; sustentam a pr&oacute;xima camada.</p>
-            </summary>
-            <div class="log-card-body">
-              Vercel, Supabase, estado persistente, beta e gente usando colocam o Glyph mais perto de
-              estabilidade. Agora o foco &eacute; valida&ccedil;&atilde;o cont&iacute;nua, polimento e leitura de comportamento real.
-            </div>
-          </details>
-
-          <details class="log-card">
-            <summary>
-              <span>20 Abril 2026  ·  M&eacute;todo</span>
-              <h2>Os gates estruturais viraram o centro.</h2>
-              <p>Roadmap permanente separado da execu&ccedil;&atilde;o di&aacute;ria.</p>
-            </summary>
-            <div class="log-card-body">
-              O painel interno agora separa os marcos estruturais dos cards operacionais. Gates ficam como
-              mem&oacute;ria fixa do projeto; execu&ccedil;&atilde;o di&aacute;ria segue como trabalho vivo e registr&aacute;vel.
-            </div>
-          </details>
-
-          <details class="log-card">
-            <summary>
-              <span>22 Abril 2026  ·  Site</span>
-              <h2>Home virou entrada editorial com &oacute;rbita viva.</h2>
-              <p>O n&uacute;cleo agora abre os sistemas no pr&oacute;prio hero.</p>
-            </summary>
-            <div class="log-card-body">
-              A home deixa de ser s&oacute; uma interface escondida e passa a apresentar o laborat&oacute;rio com
-              narrativa, s&iacute;mbolo central, &oacute;rbita interativa e camadas p&uacute;blicas separadas.
-            </div>
-          </details>
-        </section>
-      </article>
+      <footer class="experiment-footer news-footer" aria-label="Rodap&eacute;">
+        <div class="footer-brand">
+          <span class="brand-orb"><img src="assets/becoslab.jpg" alt="" /></span>
+          <strong>Beco's Lab</strong>
+        </div>
+        <div class="footer-links">
+          <div class="footer-group">
+            <span>Mapa</span>
+            <a href="index.html">Home</a>
+            <a href="news.html">News</a>
+            <a href="metodo.html">M&eacute;todo</a>
+          </div>
+          <div class="footer-group">
+            <span>Legal</span>
+            <a href="privacidade.html">Privacidade</a>
+            <a href="termos.html">Termos</a>
+          </div>
+          <div class="footer-group">
+            <span>Contato</span>
+            <a href="links/">Todos os links</a>
+            <a href="https://github.com/arabeco">GitHub</a>
+            <a href="https://instagram.com/arabeco1" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </footer>
     </main>
+
+    <dialog class="news-modal" id="newsModal" aria-labelledby="postTitle">
+      <button class="news-close" id="closePost" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="news-modal-body" id="postBody"></div>
+    </dialog>
+
+    <script src="news.js?v=3a0f784f"></script>
+      <script src="cabecalho.js?v=b99944d3"></script>
   </body>
 </html>
-

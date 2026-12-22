@@ -1,0 +1,71 @@
+/* News: feed de posts em cards; o post abre num modal por cima. Fundo, cabeçalho e rodapé vêm de landing-experimento.css. */
+html { height: auto; min-height: 100%; touch-action: auto; overscroll-behavior: auto; }
+body.news-page { overflow-x: clip; }
+body:has(.news-modal[open]) { overflow: hidden; }
+
+.news-shell { display: flex; flex-direction: column; align-items: center; width: calc(100vw - 28px); max-width: 1180px; min-height: 100dvh; margin: 0 auto; }
+.news-topline { position: sticky; top: 18px; align-self: flex-start; }
+
+.news-head { width: min(620px, 100%); margin: 72px 0 26px; }
+.news-head h1 { margin: 0; font: 700 clamp(2.4rem, 6vw, 3.2rem)/1 "Space Grotesk", sans-serif; letter-spacing: -.02em; color: #d8b76a; }
+.news-head p { margin: 10px 0 0; color: #c9c2b4; font-size: 1rem; }
+
+.news-feed { display: grid; gap: 14px; width: min(620px, 100%); padding-bottom: 64px; }
+
+.post-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta meta" "title image" "text image"; align-content: start; column-gap: 16px; row-gap: 6px; width: 100%; padding: 18px 18px 18px; border: 1px solid #ffffff1a; border-radius: 20px; background: #0d0e14d9; color: #f6efe1; text-align: left; cursor: pointer; transition: border-color .2s, transform .2s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.post-card:hover { border-color: #d8b76a80; background: #11121ae6; transform: translateY(-2px); }
+.post-card:active { transform: scale(.985); }
+.post-card:focus-visible { outline: 2px solid #f4db9e; outline-offset: 3px; }
+.post-card h2 { margin: 0; font: 700 1.22rem/1.25 "Space Grotesk", sans-serif; color: #fff7e4; }
+.post-card p { margin: 0; color: #c9c2b4; font-size: .95rem; line-height: 1.45; }
+.post-card > .post-meta { grid-area: meta; margin-bottom: 4px; }
+.post-card > h2 { grid-area: title; align-self: end; }
+.post-card > p { grid-area: text; align-self: start; }
+.post-card > .post-image { grid-area: image; align-self: center; width: 168px; border-radius: 10px; }
+.post-card:not(:has(.post-image)) { grid-template-areas: "meta meta" "title title" "text text"; }
+
+.post-meta { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: .86rem; }
+.post-meta img { flex: none; width: 34px; height: 34px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px #ffffff26; }
+.post-meta strong { min-width: 0; overflow: hidden; color: #f4db9e; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.post-meta time { flex: none; margin-left: auto; color: #8f897d; }
+
+.post-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff1f; }
+
+/* Modal do post */
+.news-modal { width: min(640px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: #0d0e14; color: #f6efe1; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 120px #000; }
+.news-modal::backdrop { background: #05060ad9; }
+.news-modal[open] { animation: post-in .28s cubic-bezier(.2, .9, .25, 1); }
+@keyframes post-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.news-modal-body { display: grid; gap: 14px; max-height: calc(100dvh - 32px); padding: 22px 22px 26px; overflow-y: auto; overscroll-behavior: contain; }
+.news-modal-body .post-meta { padding-right: 52px; }
+.news-modal-body h2 { margin: 0; font: 700 clamp(1.5rem, 4vw, 1.9rem)/1.2 "Space Grotesk", sans-serif; letter-spacing: -.01em; color: #fff7e4; }
+.news-modal-body p { margin: 0; max-width: 60ch; color: #d6cfc0; font-size: 1.02rem; line-height: 1.6; }
+.news-close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff2e; border-radius: 50%; background: #0b0c12cc; color: #f6efe1; cursor: pointer; }
+.news-close:hover { border-color: #d8b76a; color: #f4db9e; }
+.news-close svg { width: 20px; height: 20px; }
+
+.post-link { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 8px 20px; border-radius: 999px; background: #e2c078; box-shadow: 0 0 0 1px #f4db9e, 0 6px 18px #e2c07840; color: #1a1408; font: 600 .92rem "Space Grotesk", sans-serif; text-decoration: none; }
+.post-link:hover { background: #f3d896; }
+.post-link svg { width: 17px; height: 17px; }
+.news-modal :is(button, a):focus-visible { outline: 2px solid #f4db9e; outline-offset: 2px; }
+
+.news-footer { margin-top: auto; }
+
+@media (hover: hover) {
+  .news-modal::backdrop { background: #05060ac9; backdrop-filter: blur(8px); }
+}
+@media (max-width: 640px) {
+  .news-head { margin-top: 82px; }
+  .post-card { padding: 15px; border-radius: 18px; column-gap: 12px; }
+  .post-card > .post-image { width: 104px; }
+  .post-card h2 { font-size: 1.08rem; }
+  .post-card p { font-size: .9rem; }
+  .news-modal-body { padding: 18px 16px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .news-modal[open] { transition: none; animation: none; }
+}
+/* No celular, sem desfoque atrás do cabeçalho e do rodapé: o Chrome do Android pisca ao redesenhar durante a rolagem. */
+@media (hover: none) and (pointer: coarse) {
+  .news-topline, .news-footer { backdrop-filter: none; background: #07080ef2; box-shadow: none; }
+}
