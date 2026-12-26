@@ -7,7 +7,7 @@
     <title>Beco's Lab</title>
     <link rel="stylesheet" href="landing-experimento.css" />
     <link rel="stylesheet" href="cabecalho.css?v=0631fc7d" />
-    <link rel="stylesheet" href="galeria.css?v=6d9d1c30" />
+    <link rel="stylesheet" href="galeria.css?v=58aca773" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" />
@@ -101,20 +101,20 @@
     <dialog class="lab-slides" id="labSlides" aria-labelledby="slideTitle">
       <div class="show-window">
         <button class="show-close" id="closeSlides" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <div class="show-media" id="slideMedia"></div>
+        <div class="show-gallery">
+          <div class="show-media" id="slideMedia"></div>
+          <button class="show-arrow" type="button" data-slide-step="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="show-arrow" type="button" data-slide-step="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <div class="show-dots" id="slideDots"></div>
+        </div>
         <div class="show-text">
-          <div id="slideCopy" aria-live="polite"></div>
+          <div id="slideCopy"></div>
           <div class="show-actions" id="slideActions"></div>
         </div>
-        <nav class="show-nav" aria-label="P&aacute;ginas do projeto">
-          <button class="card-arrow-nav" type="button" data-slide-step="-1" aria-label="P&aacute;gina anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div id="slideTabs"></div>
-          <button class="card-arrow-nav" type="button" data-slide-step="1" aria-label="Pr&oacute;xima p&aacute;gina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        </nav>
       </div>
     </dialog>
 
-    <script src="galeria.js?v=4a97a588"></script>
+    <script src="galeria.js?v=d74b4132"></script>
       <script src="cabecalho.js?v=07d77436"></script>
   </body>
 </html>
