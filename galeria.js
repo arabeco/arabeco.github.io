@@ -84,6 +84,7 @@ const LAB_PROJECTS = [
       "assets/studio/03-arqueiro-cego.webp",
       "assets/studio/04-matrix-oculta.webp",
       "assets/studio/05-prisao-energetica.webp",
+      "assets/studio/06-queda-de-sophia.webp",
     ], level: 9,
     text: "Histórias, filosofia e mistérios em vídeos animados.",
     links: [["Ver canal", "https://www.youtube.com/@SabedoriaAnimada1"]],
@@ -91,7 +92,7 @@ const LAB_PROJECTS = [
       ["Resumo", "Sabedoria Animada: lições, histórias e mistérios contados em vídeos ilustrados."],
       ["Visão", "História, comportamento, filosofia, poder e mistérios entram em séries visuais."],
       ["Sistema", "Cada vídeo conecta conceitos em uma linha maior e pode influenciar os próximos temas."],
-      ["Estado", "Canal no ar, com 5 vídeos. O mais novo: O Segredo da Prisão Energética."],
+      ["Estado", "Canal no ar, com 6 vídeos. O mais novo: A Queda de Sophia, o primeiro da série Segredos da Humanidade."],
     ],
   },
   {
